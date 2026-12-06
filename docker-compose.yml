@@ -5,12 +5,13 @@ services:
       dockerfile: Dockerfile
     container_name: wordpicker
     restart: unless-stopped
+    mem_limit: 256m
+    cpus: 1.0
     ports:
       - "${BIND_HOST:-127.0.0.1}:${PORT:-3000}:3000"
     volumes:
       - wordpicker_data:/app/data
     environment:
-      NODE_ENV: production
       PORT: "3000"
       DATA_DIR: /app/data
       STATIC_DIR: /app/client/dist
@@ -33,7 +34,7 @@ services:
       wordpicker:
         condition: service_healthy
     environment:
-      TS_AUTHKEY: "${TS_AUTHKEY:?Set TS_AUTHKEY in .env to use the tailscale profile}"
+      TS_AUTHKEY: "${TS_AUTHKEY:-}"
       TS_STATE_DIR: /var/lib/tailscale
       TS_USERSPACE: "true"
       TS_SERVE_CONFIG: /config/tailscale-serve.json
