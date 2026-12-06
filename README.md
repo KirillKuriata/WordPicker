@@ -1,92 +1,92 @@
 # WordPicker
 
-**WordPicker** — минималистичное self-hosted веб-приложение (PWA) для изучения слов и фраз методом научно обоснованных интервальных повторений на базе алгоритма **FSRS-5**. Написано с лёгким бэкендом на **Go** (~10–20 МБ RAM, один бинарник без CGo) и React PWA в серых тонах под **iPhone** и **ПК**.
+**WordPicker** is a minimalist self-hosted web application (PWA) for learning words and phrases using scientifically grounded spaced repetition based on the **FSRS-5** algorithm. Built with a lightweight **Go** backend (~10–20 MB RAM, single binary without CGo) and a monochrome gray React PWA designed for **iPhone** and **desktop**.
 
 ---
 
-## Основные возможности
+## Key Features
 
-- **Алгоритм FSRS-5** — современная модель памяти (DSR: Difficulty, Stability, Retrievability), превосходящая классический SM-2 по эффективности запоминания.
-- **Простая 3-кнопочная оценка** — `Неправильно`, `Почти правильно`, `Правильно` с предпросмотром следующего интервала под каждой кнопкой.
-- **Гибкий импорт и экспорт CSV** — поддержка UTF-8 и UTF-8 BOM (Excel), кириллицы, автоопределение разделителя (`,`, `;`, табуляция), кавычек, переносов строк, сопоставление колонок и пропуск дубликатов.
-- **Стопки карточек и управление** — выбор колоды на главном экране после входа, стартовая демо-колода в один клик, поиск, добавление, редактирование и удаление карточек.
-- **Статистика и серия (streak)** — количество повторений за сегодня, процент правильных ответов, серия дней подряд и число освоенных карточек.
-- **Mobile-first iPhone PWA** — установка на экран «Домой» в Safari, безопасные отступы (`safe-area`), светлая серая и тёмная графитовая темы, 3D-переворот карточки, клавиатурные шорткаты на ПК.
-- **Мультипользовательский режим и приватность** — регистрация/вход с `scrypt`-хешированием паролей, `HttpOnly` cookie-сессиями, встроенной SQLite (WAL, pure-Go `modernc.org/sqlite`) и опцией закрыть регистрацию (`ALLOW_REGISTRATION=false`).
+- **FSRS-5 algorithm** — a modern memory model (DSR: Difficulty, Stability, Retrievability) that outperforms the classic SM-2 algorithm in retention efficiency.
+- **Simple 3-button rating** — `Incorrect`, `Almost correct`, and `Correct` (`Неправильно`, `Майже правильно`, `Правильно` in the Ukrainian UI) with a preview of the next interval under each button.
+- **Flexible CSV import & export** — supports UTF-8 and UTF-8 BOM (Excel), Cyrillic scripts, automatic delimiter detection (`,`, `;`, tab), quoted fields, line breaks, column mapping, and duplicate skipping.
+- **Decks & card management** — pick a deck from the home screen after signing in, create a starter demo deck in one click, and search, add, edit, or delete cards.
+- **Statistics & streak** — reviews completed today, accuracy rate, consecutive-day streak, and count of mastered cards.
+- **Mobile-first iPhone PWA** — add to Home Screen in Safari, `safe-area` support, light gray and dark graphite themes, 3D card flip animation, and desktop keyboard shortcuts.
+- **Multi-user & private by design** — registration/login with `scrypt` password hashing, `HttpOnly` cookie sessions, embedded SQLite (WAL mode, pure-Go `modernc.org/sqlite`), and an option to disable registration (`ALLOW_REGISTRATION=false`).
 
 ---
 
-## Как работает FSRS-5 в WordPicker
+## How FSRS-5 Works in WordPicker
 
-**FSRS-5 (Free Spaced Repetition Scheduler v5)** — открытый алгоритм интервальных повторений на основе трёхкомпонентной модели памяти (DSR):
+**FSRS-5 (Free Spaced Repetition Scheduler v5)** is an open spaced repetition algorithm based on the three-component memory model (DSR):
 
-1. **Difficulty (`D`, 1–10)** — индивидуальная сложность карточки.
-2. **Stability (`S`, в днях)** — интервал, за который вероятность вспомнить карточку падает со 100% до целевого уровня удержания (**90%**).
-3. **Retrievability (`R`, 0–1)** — текущая оценка вероятности вспомнить карточку прямо сейчас:
+1. **Difficulty (`D`, 1–10)** — the intrinsic difficulty of a specific card.
+2. **Stability (`S`, in days)** — the interval over which recall probability drops from 100% to the target retention level (**90%**).
+3. **Retrievability (`R`, 0–1)** — the estimated probability of recalling the card right now:
    $$R(t, S) = \left(1 + \frac{19}{81} \cdot \frac{t}{S}\right)^{-0.5}$$
 
-3 кнопки оценки:
+The 3 rating buttons:
 
-| Кнопка в интерфейсе | Оценка (`rating`) | Смысл в FSRS-5 | Поведение |
+| UI Button | Rating (`rating`) | FSRS-5 Meaning | Behavior |
 | --- | :---: | --- | --- |
-| **Неправильно** | `1` | Again (провал) | Возвращает карточку в краткое доучивание (`1 мин` / `5 мин`), повышает сложность `D` и снижает стабильность `S` |
-| **Почти правильно** | `2` | Hard (с усилием) | Краткий шаг (`10 мин`) для новых/изучаемых либо сокращённый интервал (с коэффициентом `w15`) для повторяемых |
-| **Правильно** | `3` | Good (уверенно) | Планирует оптимальный интервал для целевого удержания 90% |
+| **Incorrect** | `1` | Again (lapse) | Returns the card to a short relearning step (`1 min` / `5 min`), increases difficulty `D`, and lowers stability `S` |
+| **Almost correct** | `2` | Hard (with effort) | Short step (`10 min`) for new/learning cards, or a shortened interval (with factor `w15`) for review cards |
+| **Correct** | `3` | Good (confident) | Schedules the optimal interval for 90% target retention |
 
-Очередь повторения приоритезирует карточки в порядке:
-1. Просроченные карточки в обучении / переучивании (`learning` / `relearning`).
-2. Просроченные карточки на повторении (`review`).
-3. Новые карточки (`new`).
-4. Ближайшие карточки в обучении с окном опережения 15 минут (*learn-ahead*), чтобы можно было спокойно завершить сессию.
-
----
-
-## Формат CSV для импорта
-
-WordPicker поддерживает стандартные CSV/TSV-файлы из Excel, Google Sheets, Notion и текстовых редакторов:
-
-- **Кодировка**: UTF-8 или UTF-8 с BOM (рекомендуется для Excel с кириллицей).
-- **Разделители**: автоопределение запятой `,`, точки с запятой `;` и табуляции `\t` (либо выбор вручную).
-- **Заголовок**: необязателен, но при наличии `front,back,note` (или `слово,перевод,пример`, `english,russian,note` и т.п.) колонки определяются автоматически.
-- **Кавычки и запятые**: значения с запятыми или переносами строк оборачиваются в двойные кавычки `"..."` по стандарту RFC 4180.
-
-Готовый пример с 15 карточками: [examples/english_sample.csv](examples/english_sample.csv).
+The study queue prioritizes cards in the following order:
+1. Due `learning` / `relearning` cards.
+2. Due `review` cards.
+3. New cards (`new`).
+4. Upcoming `learning` / `relearning` cards within a 15-minute *learn-ahead* window so you can finish your session smoothly.
 
 ---
 
-## Локальный запуск и разработка
+## CSV Import Format
 
-Требования: **Go 1.24+** (для бэкенда) и **Node.js 20+** (только для сборки/dev фронтенда).
+WordPicker supports standard CSV/TSV files exported from Excel, Google Sheets, Notion, and text editors:
+
+- **Encoding**: UTF-8 or UTF-8 with BOM (recommended for Excel with Cyrillic text).
+- **Delimiters**: automatic detection of comma `,`, semicolon `;`, and tab `\t` (or manual selection).
+- **Header row**: optional, though headers like `front,back,note` (or `слово,переклад,приклад`, `english,ukrainian,note`, etc.) enable automatic column mapping.
+- **Quotes & commas**: values containing commas or line breaks are wrapped in double quotes `"..."` according to RFC 4180.
+
+Ready-to-use sample with 15 cards: [examples/english_sample.csv](examples/english_sample.csv).
+
+---
+
+## Local Setup & Development
+
+Requirements: **Go 1.24+** (for the backend) and **Node.js 20+** (only for building/running the frontend dev server).
 
 ```bash
-# 1. Установка зависимостей клиента и Go-модулей сервера
+# 1. Install client dependencies and server Go modules
 npm run install:all
 
-# 2. (Опционально) скопировать переменные окружения
+# 2. (Optional) copy environment variables template
 cp .env.example .env
 
-# 3. Запуск в режиме разработки (в двух терминалах)
-npm run dev:server   # Go API на http://localhost:3000
-npm run dev:client   # Vite Dev Server на http://localhost:5173 (с прокси на /api)
+# 3. Start in development mode (in two terminals)
+npm run dev:server   # Go API on http://localhost:3000
+npm run dev:client   # Vite Dev Server on http://localhost:5173 (proxies /api)
 ```
 
-Сборка, тесты и продакшн-запуск локально:
+Local build, tests, and production run:
 
 ```bash
-# Сборка клиента (client/dist) и Go-бинарника (server/bin/wordpicker)
+# Build frontend (client/dist) and Go binary (server/bin/wordpicker)
 npm run build
 
-# Запуск всех Go unit- и интеграционных тестов с отчётом покрытия
+# Run all Go unit and integration tests with coverage
 npm test
 
-# Запуск сервера (раздаёт и API, и собранную статику client/dist на :3000)
+# Start the server (serves both API and built client/dist assets on :3000)
 npm start
 ```
 
 ---
 
-## Деплой на AWS + Tailscale + iPhone
+## Deployment on AWS + Tailscale + iPhone
 
-Подробное пошаговое руководство по развёртыванию в Docker (~25 МБ образ на Alpine + статический Go-бинарник) на AWS EC2 / Lightsail с приватным HTTPS через Tailscale (без открытых публичных портов), установкой на iPhone и настройкой бэкапов SQLite:
+A step-by-step guide to deploying in Docker (~25 MB Alpine image + static Go binary) on AWS EC2 / Lightsail with private HTTPS via Tailscale (no public ports exposed), installing on iPhone, and configuring SQLite backups:
 
 👉 **[DEPLOY_AWS_TAILSCALE.md](DEPLOY_AWS_TAILSCALE.md)**

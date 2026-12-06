@@ -16,18 +16,18 @@ func (s *Server) handleListCards(w http.ResponseWriter, r *http.Request) {
 	user := currentUser(r)
 	deckID, ok := parseIDParam(r.PathValue("id"))
 	if !ok {
-		writeError(w, http.StatusBadRequest, "Некорректный идентификатор колоды")
+		writeError(w, http.StatusBadRequest, "Некоректний ідентифікатор колоди")
 		return
 	}
 
 	deck, err := getDeckSummary(s.db, deckID, user.ID, fsrs.FormatISO(time.Now().UTC()))
 	if err != nil {
 		log.Printf("[WordPicker] listCards deck summary error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 	if deck == nil {
-		writeError(w, http.StatusNotFound, "Колода не найдена")
+		writeError(w, http.StatusNotFound, "Колоду не знайдено")
 		return
 	}
 
@@ -37,7 +37,7 @@ func (s *Server) handleListCards(w http.ResponseWriter, r *http.Request) {
 	)
 	if err != nil {
 		log.Printf("[WordPicker] listCards query error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 	defer rows.Close()
@@ -48,7 +48,7 @@ func (s *Server) handleListCards(w http.ResponseWriter, r *http.Request) {
 		card, _, err := scanCardItem(rows)
 		if err != nil {
 			log.Printf("[WordPicker] listCards scan error: %v", err)
-			writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+			writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 			return
 		}
 		if rawQ != "" {
@@ -71,19 +71,19 @@ func (s *Server) handleCreateCard(w http.ResponseWriter, r *http.Request) {
 	user := currentUser(r)
 	deckID, ok := parseIDParam(r.PathValue("id"))
 	if !ok {
-		writeError(w, http.StatusBadRequest, "Некорректный идентификатор колоды")
+		writeError(w, http.StatusBadRequest, "Некоректний ідентифікатор колоди")
 		return
 	}
 
 	var existingDeckID int64
 	err := s.db.QueryRow(`SELECT id FROM decks WHERE id = ? AND user_id = ?`, deckID, user.ID).Scan(&existingDeckID)
 	if errors.Is(err, sql.ErrNoRows) {
-		writeError(w, http.StatusNotFound, "Колода не найдена")
+		writeError(w, http.StatusNotFound, "Колоду не знайдено")
 		return
 	}
 	if err != nil {
 		log.Printf("[WordPicker] createCard deck check error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -101,15 +101,15 @@ func (s *Server) handleCreateCard(w http.ResponseWriter, r *http.Request) {
 	note := strings.TrimSpace(body.Note)
 
 	if front == "" {
-		writeError(w, http.StatusBadRequest, "Укажите текст на лицевой стороне карточки")
+		writeError(w, http.StatusBadRequest, "Вкажіть текст на лицьовій стороні картки")
 		return
 	}
 	if back == "" {
-		writeError(w, http.StatusBadRequest, "Укажите перевод или ответ на обратной стороне")
+		writeError(w, http.StatusBadRequest, "Вкажіть переклад або відповідь на зворотній стороні")
 		return
 	}
 	if utf8.RuneCountInString(front) > 2000 || utf8.RuneCountInString(back) > 2000 || utf8.RuneCountInString(note) > 2000 {
-		writeError(w, http.StatusBadRequest, "Текст поля не должен превышать 2000 символов")
+		writeError(w, http.StatusBadRequest, "Текст поля не повинен перевищувати 2000 символів")
 		return
 	}
 
@@ -121,7 +121,7 @@ func (s *Server) handleCreateCard(w http.ResponseWriter, r *http.Request) {
 	)
 	if err != nil {
 		log.Printf("[WordPicker] createCard insert error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -131,7 +131,7 @@ func (s *Server) handleCreateCard(w http.ResponseWriter, r *http.Request) {
 	created, _, err := scanCardItem(s.db.QueryRow(`SELECT `+cardSelectCols+` FROM cards WHERE id = ?`, cardID))
 	if err != nil {
 		log.Printf("[WordPicker] createCard readback error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -142,7 +142,7 @@ func (s *Server) handleUpdateCard(w http.ResponseWriter, r *http.Request) {
 	user := currentUser(r)
 	cardID, ok := parseIDParam(r.PathValue("id"))
 	if !ok {
-		writeError(w, http.StatusBadRequest, "Некорректный идентификатор карточки")
+		writeError(w, http.StatusBadRequest, "Некоректний ідентифікатор картки")
 		return
 	}
 
@@ -150,12 +150,12 @@ func (s *Server) handleUpdateCard(w http.ResponseWriter, r *http.Request) {
 		s.db.QueryRow(`SELECT `+cardSelectCols+` FROM cards WHERE id = ? AND user_id = ?`, cardID, user.ID),
 	)
 	if errors.Is(err, sql.ErrNoRows) {
-		writeError(w, http.StatusNotFound, "Карточка не найдена")
+		writeError(w, http.StatusNotFound, "Картку не знайдено")
 		return
 	}
 	if err != nil {
 		log.Printf("[WordPicker] updateCard lookup error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -182,15 +182,15 @@ func (s *Server) handleUpdateCard(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if nextFront == "" {
-		writeError(w, http.StatusBadRequest, "Лицевая сторона карточки не может быть пустой")
+		writeError(w, http.StatusBadRequest, "Лицьова сторона картки не може бути порожньою")
 		return
 	}
 	if nextBack == "" {
-		writeError(w, http.StatusBadRequest, "Обратная сторона карточки не может быть пустой")
+		writeError(w, http.StatusBadRequest, "Зворотна сторона картки не може бути порожньою")
 		return
 	}
 	if utf8.RuneCountInString(nextFront) > 2000 || utf8.RuneCountInString(nextBack) > 2000 || utf8.RuneCountInString(nextNote) > 2000 {
-		writeError(w, http.StatusBadRequest, "Текст поля не должен превышать 2000 символов")
+		writeError(w, http.StatusBadRequest, "Текст поля не повинен перевищувати 2000 символів")
 		return
 	}
 
@@ -200,7 +200,7 @@ func (s *Server) handleUpdateCard(w http.ResponseWriter, r *http.Request) {
 		nextFront, nextBack, nextNote, cardID, user.ID,
 	); err != nil {
 		log.Printf("[WordPicker] updateCard exec error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -209,7 +209,7 @@ func (s *Server) handleUpdateCard(w http.ResponseWriter, r *http.Request) {
 	updated, _, err := scanCardItem(s.db.QueryRow(`SELECT `+cardSelectCols+` FROM cards WHERE id = ?`, cardID))
 	if err != nil {
 		log.Printf("[WordPicker] updateCard readback error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -220,25 +220,25 @@ func (s *Server) handleDeleteCard(w http.ResponseWriter, r *http.Request) {
 	user := currentUser(r)
 	cardID, ok := parseIDParam(r.PathValue("id"))
 	if !ok {
-		writeError(w, http.StatusBadRequest, "Некорректный идентификатор карточки")
+		writeError(w, http.StatusBadRequest, "Некоректний ідентифікатор картки")
 		return
 	}
 
 	var deckID int64
 	err := s.db.QueryRow(`SELECT deck_id FROM cards WHERE id = ? AND user_id = ?`, cardID, user.ID).Scan(&deckID)
 	if errors.Is(err, sql.ErrNoRows) {
-		writeError(w, http.StatusNotFound, "Карточка не найдена")
+		writeError(w, http.StatusNotFound, "Картку не знайдено")
 		return
 	}
 	if err != nil {
 		log.Printf("[WordPicker] deleteCard lookup error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
 	if _, err := s.db.Exec(`DELETE FROM cards WHERE id = ? AND user_id = ?`, cardID, user.ID); err != nil {
 		log.Printf("[WordPicker] deleteCard exec error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 

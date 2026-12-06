@@ -163,7 +163,7 @@ func ForgetStability(difficulty, stability, currentRetrievability float64) float
 	return math.Min(baseS, Clamp(postLapse, 0.1, MaxIntervalDays))
 }
 
-func formatDecimalRu(value float64) string {
+func formatDecimalUk(value float64) string {
 	rounded := math.Round(value*10) / 10
 	if rounded == math.Trunc(rounded) {
 		return fmt.Sprintf("%.0f", rounded)
@@ -171,18 +171,18 @@ func formatDecimalRu(value float64) string {
 	return fmt.Sprintf("%.1f", rounded)
 }
 
-func FormatIntervalRu(ms int64) string {
+func FormatIntervalUk(ms int64) string {
 	safeMs := ms
 	if safeMs < MinuteMs {
 		safeMs = MinuteMs
 	}
 	if safeMs < HourMs {
 		minutes := int(math.Max(1, math.Round(float64(safeMs)/float64(MinuteMs))))
-		return fmt.Sprintf("%d мин", minutes)
+		return fmt.Sprintf("%d хв", minutes)
 	}
 	if safeMs < DayMs {
 		hours := int(math.Max(1, math.Round(float64(safeMs)/float64(HourMs))))
-		return fmt.Sprintf("%d ч", hours)
+		return fmt.Sprintf("%d год", hours)
 	}
 	days := float64(safeMs) / float64(DayMs)
 	if days < 30 {
@@ -191,12 +191,12 @@ func FormatIntervalRu(ms int64) string {
 	if days < 365 {
 		months := days / 30
 		if months >= 10 {
-			return fmt.Sprintf("%d мес", int(math.Round(months)))
+			return fmt.Sprintf("%d міс", int(math.Round(months)))
 		}
-		return fmt.Sprintf("%s мес", formatDecimalRu(months))
+		return fmt.Sprintf("%s міс", formatDecimalUk(months))
 	}
 	years := days / 365
-	return fmt.Sprintf("%s г", formatDecimalRu(years))
+	return fmt.Sprintf("%s р", formatDecimalUk(years))
 }
 
 func ComputeElapsedDays(lastReviewAt *string, now time.Time) float64 {
@@ -349,7 +349,7 @@ func ReviewCard(card CardSnapshot, rating Rating, now time.Time) ReviewResult {
 		ElapsedDays:   elapsedDays,
 		ScheduledDays: scheduledDays,
 		IntervalMs:    intervalMs,
-		IntervalLabel: FormatIntervalRu(intervalMs),
+		IntervalLabel: FormatIntervalUk(intervalMs),
 	}
 }
 

@@ -32,7 +32,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       },
     });
   } catch {
-    throw new ApiError('Нет соединения с сервером. Проверьте сеть и попробуйте снова.', 0);
+    throw new ApiError('Немає з’єднання із сервером. Перевірте мережу та спробуйте знову.', 0);
   }
 
   let data: unknown = null;
@@ -56,10 +56,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     throw new ApiError(
       serverMessage ||
         (res.status === 401
-          ? 'Сессия истекла. Войдите снова.'
+          ? 'Сесія завершилася. Увійдіть знову.'
           : res.status >= 500
-            ? 'Ошибка сервера. Попробуйте чуть позже.'
-            : 'Не удалось выполнить запрос.'),
+            ? 'Помилка сервера. Спробуйте трохи пізніше.'
+            : 'Не вдалося виконати запит.'),
       res.status
     );
   }

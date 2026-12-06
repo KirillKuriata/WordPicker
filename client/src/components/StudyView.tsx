@@ -60,7 +60,7 @@ export function StudyView({
       setCardTransitionKey((k) => k + 1);
       cardShownAtRef.current = Date.now();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Не удалось загрузить карточку.');
+      setError(err instanceof ApiError ? err.message : 'Не вдалося завантажити картку.');
     } finally {
       setLoading(false);
     }
@@ -97,7 +97,7 @@ export function StudyView({
         onSessionChange();
         await loadNextCard();
       } catch (err) {
-        setError(err instanceof ApiError ? err.message : 'Не удалось сохранить оценку.');
+        setError(err instanceof ApiError ? err.message : 'Не вдалося зберегти оцінку.');
       } finally {
         setSubmitting(false);
       }
@@ -155,10 +155,10 @@ export function StudyView({
           type="button"
           onClick={onBack}
           className="wp-btn-icon -ml-2 px-2.5 gap-1.5 text-sm font-medium"
-          aria-label="Вернуться к стопкам"
+          aria-label="Повернутися до колод"
         >
           <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={1.8} />
-          <span>Стопки</span>
+          <span>Колоди</span>
         </button>
 
         <div className="min-w-0 flex-1 text-center">
@@ -179,15 +179,15 @@ export function StudyView({
                 color: 'var(--ink-secondary)',
               }}
             >
-              Осталось: {remainingTotal}
+              Залишилось: {remainingTotal}
             </span>
           )}
           <button
             type="button"
             onClick={() => onOpenDetail(activeDeck)}
             className="wp-btn-icon -mr-2"
-            aria-label="Карточки стопки"
-            title="Карточки стопки"
+            aria-label="Картки колоди"
+            title="Картки колоди"
           >
             <SlidersHorizontal className="h-[17px] w-[17px]" strokeWidth={1.75} />
           </button>
@@ -249,10 +249,10 @@ export function StudyView({
                   className="mt-5 text-xl font-semibold tracking-[-0.02em]"
                   style={{ color: 'var(--ink-primary)' }}
                 >
-                  В этой стопке пока нет карточек
+                  У цій колоді поки немає карток
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                  Добавьте карточки вручную или импортируйте готовый CSV-файл.
+                  Додайте картки вручну або імпортуйте готовий CSV-файл.
                 </p>
                 <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
                   <button
@@ -261,14 +261,14 @@ export function StudyView({
                     className="wp-btn-primary"
                   >
                     <FileSpreadsheet className="h-4 w-4" strokeWidth={1.75} />
-                    <span>Импорт CSV</span>
+                    <span>Імпорт CSV</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => onOpenDetail(activeDeck)}
                     className="wp-btn-secondary"
                   >
-                    <span>Добавить карточки</span>
+                    <span>Додати картки</span>
                   </button>
                 </div>
               </>
@@ -278,12 +278,12 @@ export function StudyView({
                   className="mt-5 text-xl font-semibold tracking-[-0.02em]"
                   style={{ color: 'var(--ink-primary)' }}
                 >
-                  Стопка на сегодня пройдена
+                  Колоду на сьогодні пройдено
                 </h2>
                 <p className="mt-2 text-sm" style={{ color: 'var(--ink-secondary)' }}>
                   {queue?.nextDueAt
-                    ? `Следующее повторение — ${formatNextDueAt(queue.nextDueAt)}`
-                    : 'Все запланированные карточки повторены.'}
+                    ? `Наступне повторення — ${formatNextDueAt(queue.nextDueAt)}`
+                    : 'Усі заплановані картки повторено.'}
                 </p>
 
                 {sessionReviewed > 0 && (
@@ -296,7 +296,7 @@ export function StudyView({
                   >
                     <div>
                       <div className="text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                        За сессию
+                        За сесію
                       </div>
                       <div
                         className="mt-0.5 text-lg font-semibold tabular-nums"
@@ -307,7 +307,7 @@ export function StudyView({
                     </div>
                     <div>
                       <div className="text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                        Точно с первого раза
+                        Точно з першого разу
                       </div>
                       <div
                         className="mt-0.5 text-lg font-semibold tabular-nums"
@@ -321,7 +321,7 @@ export function StudyView({
 
                 <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
                   <button type="button" onClick={onBack} className="wp-btn-primary">
-                    Вернуться к стопкам
+                    Повернутися до колод
                   </button>
                 </div>
               </>
@@ -346,7 +346,7 @@ export function StudyView({
                   handleFlip();
                 }
               }}
-              aria-label={isFlipped ? 'Перевернуть карточку на лицевую сторону' : 'Перевернуть карточку и показать ответ'}
+              aria-label={isFlipped ? 'Перевернути картку на лицьову сторону' : 'Перевернути картку та показати відповідь'}
               className={`flip-card grid min-h-[340px] w-full cursor-pointer select-none sm:min-h-[390px] ${
                 isFlipped ? 'is-flipped' : ''
               }`}
@@ -370,7 +370,7 @@ export function StudyView({
                     className="text-[11px] font-medium uppercase tracking-[0.06em]"
                     style={{ color: 'var(--ink-muted)' }}
                   >
-                    Вопрос
+                    Питання
                   </span>
                 </div>
 
@@ -385,7 +385,7 @@ export function StudyView({
 
                 <div className="flex items-center justify-center gap-2 text-xs" style={{ color: 'var(--ink-muted)' }}>
                   <RotateCw className="h-3.5 w-3.5" strokeWidth={1.75} />
-                  <span>Нажмите, чтобы перевернуть</span>
+                  <span>Натисніть, щоб перевернути</span>
                   <kbd
                     className="ml-1 hidden rounded-md px-1.5 py-0.5 text-[10px] font-medium sm:inline-block"
                     style={{
@@ -394,7 +394,7 @@ export function StudyView({
                       border: '1px solid var(--border-subtle)',
                     }}
                   >
-                    Пробел
+                    Пробіл
                   </kbd>
                 </div>
               </div>
@@ -408,11 +408,11 @@ export function StudyView({
                       className="text-[11px] font-medium uppercase tracking-[0.06em]"
                       style={{ color: 'var(--ink-muted)' }}
                     >
-                      Ответ
+                      Відповідь
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px]" style={{ color: 'var(--ink-muted)' }}>
                       <RotateCw className="h-3 w-3" strokeWidth={1.75} />
-                      <span>Лицевая</span>
+                      <span>Лицьова</span>
                     </span>
                   </div>
 
@@ -452,13 +452,13 @@ export function StudyView({
                 <div className="flex items-center justify-center text-[11px] tabular-nums" style={{ color: 'var(--ink-muted)' }}>
                   {card.reps > 0 ? (
                     <span>
-                      Стабильность: {card.stability.toFixed(1)} дн · Сложность: {card.difficulty.toFixed(1)}
+                      Стабільність: {card.stability.toFixed(1)} дн · Складність: {card.difficulty.toFixed(1)}
                       {card.retrievability !== null
-                        ? ` · Память: ${Math.round(card.retrievability * 100)}%`
+                        ? ` · Пам’ять: ${Math.round(card.retrievability * 100)}%`
                         : ''}
                     </span>
                   ) : (
-                    <span>Первое знакомство с карточкой</span>
+                    <span>Перше знайомство з карткою</span>
                   )}
                 </div>
               </div>
@@ -473,7 +473,7 @@ export function StudyView({
                 onClick={handleFlip}
                 className="wp-btn-primary h-[54px] w-full rounded-2xl text-[15px]"
               >
-                Показать ответ
+                Показати відповідь
               </button>
             ) : (
               <div className="animate-fade-up grid grid-cols-3 gap-2 sm:gap-2.5">
@@ -488,7 +488,7 @@ export function StudyView({
                     },
                     {
                       rating: 2 as Rating,
-                      label: 'Почти правильно',
+                      label: 'Майже правильно',
                       cls: 'wp-rate-2',
                       dot: 'var(--rate-2-dot)',
                       keyHint: '2',

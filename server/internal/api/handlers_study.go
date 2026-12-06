@@ -110,7 +110,7 @@ func (s *Server) handleStudyQueue(w http.ResponseWriter, r *http.Request) {
 	user := currentUser(r)
 	deckID, ok := parseIDParam(r.PathValue("id"))
 	if !ok {
-		writeError(w, http.StatusBadRequest, "Некорректный идентификатор колоды")
+		writeError(w, http.StatusBadRequest, "Некоректний ідентифікатор колоди")
 		return
 	}
 
@@ -121,18 +121,18 @@ func (s *Server) handleStudyQueue(w http.ResponseWriter, r *http.Request) {
 	deck, err := getDeckSummary(s.db, deckID, user.ID, nowIso)
 	if err != nil {
 		log.Printf("[WordPicker] study deck summary error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 	if deck == nil {
-		writeError(w, http.StatusNotFound, "Колода не найдена")
+		writeError(w, http.StatusNotFound, "Колоду не знайдено")
 		return
 	}
 
 	nextCard, err := s.queryNextStudyCard(deckID, user.ID, nowIso, learnAheadIso)
 	if err != nil {
 		log.Printf("[WordPicker] study queue query error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -191,7 +191,7 @@ func (s *Server) handleReviewCard(w http.ResponseWriter, r *http.Request) {
 	user := currentUser(r)
 	cardID, ok := parseIDParam(r.PathValue("id"))
 	if !ok {
-		writeError(w, http.StatusBadRequest, "Некорректный идентификатор карточки")
+		writeError(w, http.StatusBadRequest, "Некоректний ідентифікатор картки")
 		return
 	}
 
@@ -204,7 +204,7 @@ func (s *Server) handleReviewCard(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if body.Rating != 1 && body.Rating != 2 && body.Rating != 3 {
-		writeError(w, http.StatusBadRequest, "Оценка должна быть 1, 2 или 3")
+		writeError(w, http.StatusBadRequest, "Оцінка має бути 1, 2 або 3")
 		return
 	}
 	rating := fsrs.Rating(body.Rating)
@@ -297,12 +297,12 @@ func (s *Server) handleReviewCard(w http.ResponseWriter, r *http.Request) {
 		}, nil
 	})
 	if errors.Is(err, errCardNotFound) {
-		writeError(w, http.StatusNotFound, "Карточка не найдена")
+		writeError(w, http.StatusNotFound, "Картку не знайдено")
 		return
 	}
 	if err != nil {
 		log.Printf("[WordPicker] reviewCard tx error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -325,7 +325,7 @@ func (s *Server) handleStats(w http.ResponseWriter, r *http.Request) {
 		user.ID, startOfToday,
 	).Scan(&reviewedToday, &correctToday); err != nil {
 		log.Printf("[WordPicker] stats today query error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -340,7 +340,7 @@ func (s *Server) handleStats(w http.ResponseWriter, r *http.Request) {
 		nowIso, user.ID,
 	).Scan(&totalCards, &totalDue, &masteredCards); err != nil {
 		log.Printf("[WordPicker] stats card agg error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -350,7 +350,7 @@ func (s *Server) handleStats(w http.ResponseWriter, r *http.Request) {
 	)
 	if err != nil {
 		log.Printf("[WordPicker] stats review dates error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 	defer rows.Close()

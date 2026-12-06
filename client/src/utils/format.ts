@@ -1,6 +1,6 @@
 import type { CardState } from '../types';
 
-export function pluralizeRu(count: number, one: string, few: string, many: string): string {
+export function pluralizeUk(count: number, one: string, few: string, many: string): string {
   const abs = Math.abs(Math.floor(count));
   const mod100 = abs % 100;
   const mod10 = abs % 10;
@@ -11,69 +11,70 @@ export function pluralizeRu(count: number, one: string, few: string, many: strin
 }
 
 export function formatCardCount(count: number): string {
-  return `${count} ${pluralizeRu(count, 'карточка', 'карточки', 'карточек')}`;
+  return `${count} ${pluralizeUk(count, 'картка', 'картки', 'карток')}`;
 }
 
 export function formatDayCount(count: number): string {
-  return `${count} ${pluralizeRu(count, 'день', 'дня', 'дней')}`;
+  return `${count} ${pluralizeUk(count, 'день', 'дні', 'днів')}`;
 }
 
 export function formatRowCount(count: number): string {
-  return `${count} ${pluralizeRu(count, 'строка', 'строки', 'строк')}`;
+  return `${count} ${pluralizeUk(count, 'рядок', 'рядки', 'рядків')}`;
 }
 
 export function getCardStateLabel(state: CardState): string {
   switch (state) {
     case 'new':
-      return 'Новая';
+      return 'Нова';
     case 'learning':
-      return 'Изучение';
+      return 'Вивчення';
     case 'review':
-      return 'Повторение';
+      return 'Повторення';
     case 'relearning':
-      return 'Повторное изучение';
+      return 'Повторне вивчення';
   }
 }
 
 export function formatNextDueAt(isoString: string | null): string {
-  if (!isoString) return 'пока не запланировано';
+  if (!isoString) return 'поки не заплановано';
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) return 'скоро';
 
   const now = new Date();
   const diffMs = date.getTime() - now.getTime();
   if (diffMs <= 60_000) {
-    return 'меньше чем через минуту';
+    return 'менш ніж за хвилину';
   }
 
   const diffMin = Math.round(diffMs / 60_000);
   if (diffMin < 60) {
-    return `через ${diffMin} ${pluralizeRu(diffMin, 'минуту', 'минуты', 'минут')}`;
+    return `за ${diffMin} ${pluralizeUk(diffMin, 'хвилину', 'хвилини', 'хвилин')}`;
   }
 
-  const timeStr = date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+  const timeStr = date.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+  const prep = date.getHours() === 11 ? 'об' : 'о';
 
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const startOfDate = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
   const dayDiff = Math.round((startOfDate - startOfToday) / 86_400_000);
 
   if (dayDiff === 0) {
-    return `сегодня в ${timeStr}`;
+    return `сьогодні ${prep} ${timeStr}`;
   }
   if (dayDiff === 1) {
-    return `завтра в ${timeStr}`;
+    return `завтра ${prep} ${timeStr}`;
   }
 
-  const dateStr = date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
-  return `${dateStr} в ${timeStr}`;
+  const dateStr = date.toLocaleDateString('uk-UA', { day: 'numeric', month: 'short' });
+  return `${dateStr} ${prep} ${timeStr}`;
 }
 
 export function formatDueShort(isoString: string, state: CardState): string {
-  if (state === 'new') return 'Новая';
+  if (state === 'new') return 'Нова';
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) return '';
   const now = Date.now();
-  if (date.getTime() <= now) return 'К повторению';
+  if (date.getTime() <= now) return 'До повторення';
   return formatNextDueAt(isoString);
 }
 
@@ -87,13 +88,13 @@ export function deckNameFromFilename(filename: string): string {
 
 export function downloadSampleCsv(): void {
   const rows = [
-    ['Лицевая сторона', 'Обратная сторона', 'Заметка'],
-    ['ephemeral', 'мимолётный, недолговечный', 'Ephemeral beauty of cherry blossoms'],
-    ['resilient', 'устойчивый, быстро восстанавливающийся', 'A resilient system handles spikes gracefully'],
-    ['ubiquitous', 'повсеместный, вездесущий', 'Smartphones have become ubiquitous'],
-    ['serendipity', 'счастливая случайность', 'Finding that book was pure serendipity'],
-    ['concise', 'лаконичный, краткий', 'Keep your notes concise and structured'],
-    ['pragmatic', 'прагматичный, практичный', 'We took a pragmatic approach to the release'],
+    ['Лицьова сторона', 'Зворотна сторона', 'Примітка'],
+    ['ephemeral', 'швидкоплинний, недовговічний', 'Ephemeral beauty of cherry blossoms'],
+    ['resilient', 'стійкий, такий, що швидко відновлюється', 'A resilient system handles spikes gracefully'],
+    ['ubiquitous', 'повсюдний, всюдисущий', 'Smartphones have become ubiquitous'],
+    ['serendipity', 'щаслива випадковість', 'Finding that book was pure serendipity'],
+    ['concise', 'лаконічний, стислий', 'Keep your notes concise and structured'],
+    ['pragmatic', 'прагматичний, практичний', 'We took a pragmatic approach to the release'],
   ];
 
   const csvContent =
@@ -115,7 +116,7 @@ export function downloadSampleCsv(): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'wordpicker-primer.csv';
+  link.download = 'wordpicker-pryklad.csv';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

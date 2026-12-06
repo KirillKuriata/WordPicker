@@ -25,23 +25,23 @@ type sampleCardSeed struct {
 }
 
 const (
-	sampleDeckName        = "Английский — базовые фразы"
-	sampleDeckDescription = "Подборка полезных слов и живых фраз для быстрого старта с FSRS-5"
+	sampleDeckName        = "Англійська — базові фрази"
+	sampleDeckDescription = "Добірка корисних слів і живих фраз для швидкого старту з FSRS-5"
 )
 
 var sampleCards = []sampleCardSeed{
-	{Front: "resilient", Back: "устойчивый, жизнестойкий", Note: "She remained resilient despite all the setbacks."},
-	{Front: "to figure out", Back: "разобраться, понять, выяснить", Note: "We need to figure out why the build failed."},
-	{Front: "Could you clarify what you mean?", Back: "Не могли бы вы уточнить, что вы имеете в виду?", Note: "Вежливая рабочая фраза для созвонов и переписки"},
-	{Front: "subtle", Back: "тонкий, едва заметный", Note: "There is a subtle difference between these two options."},
-	{Front: "I am running a few minutes late.", Back: "Я опаздываю на несколько минут.", Note: "Естественный способ предупредить о небольшом опоздании"},
-	{Front: "eventually", Back: "в конце концов, со временем", Note: "Не путать с «возможно» (possibly / maybe)."},
-	{Front: "to take something for granted", Back: "принимать что-то как должное", Note: "We often take good health for granted."},
-	{Front: "Let’s keep in touch.", Back: "Давай оставаться на связи.", Note: "Подходит и для друзей, и для коллег"},
-	{Front: "accurate", Back: "точный, достоверный", Note: "Make sure the numbers in the report are accurate."},
-	{Front: "It makes sense to double-check before shipping.", Back: "Имеет смысл перепроверить перед релизом.", Note: "it makes sense — это логично / имеет смысл"},
-	{Front: "to catch up on", Back: "наверстать, догнать (дела, новости, сон)", Note: "I spent Sunday morning catching up on my reading."},
-	{Front: "That sounds like a plan.", Back: "Отличный план / Договорились.", Note: "Разговорное согласие с предложением"},
+	{Front: "resilient", Back: "стійкий, життєстійкий", Note: "She remained resilient despite all the setbacks."},
+	{Front: "to figure out", Back: "розібратися, зрозуміти, з’ясувати", Note: "We need to figure out why the build failed."},
+	{Front: "Could you clarify what you mean?", Back: "Не могли б ви уточнити, що ви маєте на увазі?", Note: "Ввічлива робоча фраза для дзвінків і листування"},
+	{Front: "subtle", Back: "тонкий, ледь помітний", Note: "There is a subtle difference between these two options."},
+	{Front: "I am running a few minutes late.", Back: "Я запізнююсь на кілька хвилин.", Note: "Природний спосіб попередити про невелике запізнення"},
+	{Front: "eventually", Back: "зрештою, з часом", Note: "Не плутати з «можливо» (possibly / maybe)."},
+	{Front: "to take something for granted", Back: "сприймати щось як належне", Note: "We often take good health for granted."},
+	{Front: "Let’s keep in touch.", Back: "Залишаймося на зв’язку.", Note: "Підходить і для друзів, і для колег"},
+	{Front: "accurate", Back: "точний, достовірний", Note: "Make sure the numbers in the report are accurate."},
+	{Front: "It makes sense to double-check before shipping.", Back: "Є сенс перевірити ще раз перед релізом.", Note: "it makes sense — це логічно / має сенс"},
+	{Front: "to catch up on", Back: "надолужити (справи, новини, сон)", Note: "I spent Sunday morning catching up on my reading."},
+	{Front: "That sounds like a plan.", Back: "Чудовий план / Домовились.", Note: "Розмовна згода з пропозицією"},
 }
 
 var (
@@ -88,7 +88,7 @@ func (s *Server) handleListDecks(w http.ResponseWriter, r *http.Request) {
 	decks, err := listDeckSummaries(s.db, user.ID, fsrs.FormatISO(time.Now().UTC()))
 	if err != nil {
 		log.Printf("[WordPicker] listDecks error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"decks": decks})
@@ -107,15 +107,15 @@ func (s *Server) handleCreateDeck(w http.ResponseWriter, r *http.Request) {
 	name := strings.TrimSpace(body.Name)
 	description := strings.TrimSpace(body.Description)
 	if name == "" {
-		writeError(w, http.StatusBadRequest, "Укажите название колоды")
+		writeError(w, http.StatusBadRequest, "Вкажіть назву колоди")
 		return
 	}
 	if utf8.RuneCountInString(name) > 120 {
-		writeError(w, http.StatusBadRequest, "Название колоды не должно превышать 120 символов")
+		writeError(w, http.StatusBadRequest, "Назва колоди не повинна перевищувати 120 символів")
 		return
 	}
 	if utf8.RuneCountInString(description) > 500 {
-		writeError(w, http.StatusBadRequest, "Описание колоды не должно превышать 500 символов")
+		writeError(w, http.StatusBadRequest, "Опис колоди не повинен перевищувати 500 символів")
 		return
 	}
 
@@ -127,7 +127,7 @@ func (s *Server) handleCreateDeck(w http.ResponseWriter, r *http.Request) {
 	)
 	if err != nil {
 		log.Printf("[WordPicker] createDeck error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -135,7 +135,7 @@ func (s *Server) handleCreateDeck(w http.ResponseWriter, r *http.Request) {
 	deck, err := getDeckSummary(s.db, deckID, user.ID, nowIso)
 	if err != nil {
 		log.Printf("[WordPicker] getDeckSummary error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 	writeJSON(w, http.StatusCreated, map[string]any{"deck": deck})
@@ -177,14 +177,14 @@ func (s *Server) handleCreateSampleDeck(w http.ResponseWriter, r *http.Request) 
 	})
 	if err != nil {
 		log.Printf("[WordPicker] createSampleDeck error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
 	deck, err := getDeckSummary(s.db, deckID, user.ID, nowIso)
 	if err != nil {
 		log.Printf("[WordPicker] getDeckSummary error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 	writeJSON(w, http.StatusCreated, map[string]any{"deck": deck})
@@ -194,7 +194,7 @@ func (s *Server) handleUpdateDeck(w http.ResponseWriter, r *http.Request) {
 	user := currentUser(r)
 	deckID, ok := parseIDParam(r.PathValue("id"))
 	if !ok {
-		writeError(w, http.StatusBadRequest, "Некорректный идентификатор колоды")
+		writeError(w, http.StatusBadRequest, "Некоректний ідентифікатор колоди")
 		return
 	}
 
@@ -204,12 +204,12 @@ func (s *Server) handleUpdateDeck(w http.ResponseWriter, r *http.Request) {
 		deckID, user.ID,
 	).Scan(&existingName, &existingDesc)
 	if errors.Is(err, sql.ErrNoRows) {
-		writeError(w, http.StatusNotFound, "Колода не найдена")
+		writeError(w, http.StatusNotFound, "Колоду не знайдено")
 		return
 	}
 	if err != nil {
 		log.Printf("[WordPicker] updateDeck lookup error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -231,15 +231,15 @@ func (s *Server) handleUpdateDeck(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if nextName == "" {
-		writeError(w, http.StatusBadRequest, "Название колоды не может быть пустым")
+		writeError(w, http.StatusBadRequest, "Назва колоди не може бути порожньою")
 		return
 	}
 	if utf8.RuneCountInString(nextName) > 120 {
-		writeError(w, http.StatusBadRequest, "Название колоды не должно превышать 120 символов")
+		writeError(w, http.StatusBadRequest, "Назва колоди не повинна перевищувати 120 символів")
 		return
 	}
 	if utf8.RuneCountInString(nextDesc) > 500 {
-		writeError(w, http.StatusBadRequest, "Описание колоды не должно превышать 500 символов")
+		writeError(w, http.StatusBadRequest, "Опис колоди не повинен перевищувати 500 символів")
 		return
 	}
 
@@ -249,14 +249,14 @@ func (s *Server) handleUpdateDeck(w http.ResponseWriter, r *http.Request) {
 		nextName, nextDesc, nowIso, deckID, user.ID,
 	); err != nil {
 		log.Printf("[WordPicker] updateDeck exec error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
 	deck, err := getDeckSummary(s.db, deckID, user.ID, nowIso)
 	if err != nil {
 		log.Printf("[WordPicker] getDeckSummary error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"deck": deck})
@@ -266,19 +266,19 @@ func (s *Server) handleDeleteDeck(w http.ResponseWriter, r *http.Request) {
 	user := currentUser(r)
 	deckID, ok := parseIDParam(r.PathValue("id"))
 	if !ok {
-		writeError(w, http.StatusBadRequest, "Некорректный идентификатор колоды")
+		writeError(w, http.StatusBadRequest, "Некоректний ідентифікатор колоди")
 		return
 	}
 
 	res, err := s.db.Exec(`DELETE FROM decks WHERE id = ? AND user_id = ?`, deckID, user.ID)
 	if err != nil {
 		log.Printf("[WordPicker] deleteDeck error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 	affected, _ := res.RowsAffected()
 	if affected == 0 {
-		writeError(w, http.StatusNotFound, "Колода не найдена")
+		writeError(w, http.StatusNotFound, "Колоду не знайдено")
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"ok": true})
@@ -294,14 +294,14 @@ func (s *Server) handlePreviewCsv(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if strings.TrimSpace(body.CsvText) == "" {
-		writeError(w, http.StatusBadRequest, "CSV-файл пуст")
+		writeError(w, http.StatusBadRequest, "CSV-файл порожній")
 		return
 	}
 
 	explicitDelimiter := ""
 	if body.Delimiter != "" && body.Delimiter != "auto" {
 		if !csvutil.IsValidDelimiter(body.Delimiter) {
-			writeError(w, http.StatusBadRequest, "Поддерживаются только разделители: запятая, точка с запятой или табуляция")
+			writeError(w, http.StatusBadRequest, "Підтримуються лише роздільники: кома, крапка з комою або табуляція")
 			return
 		}
 		explicitDelimiter = body.Delimiter
@@ -315,19 +315,19 @@ func (s *Server) handleImportCsv(w http.ResponseWriter, r *http.Request) {
 	user := currentUser(r)
 	deckID, ok := parseIDParam(r.PathValue("id"))
 	if !ok {
-		writeError(w, http.StatusBadRequest, "Некорректный идентификатор колоды")
+		writeError(w, http.StatusBadRequest, "Некоректний ідентифікатор колоди")
 		return
 	}
 
 	var existingID int64
 	err := s.db.QueryRow(`SELECT id FROM decks WHERE id = ? AND user_id = ?`, deckID, user.ID).Scan(&existingID)
 	if errors.Is(err, sql.ErrNoRows) {
-		writeError(w, http.StatusNotFound, "Колода не найдена")
+		writeError(w, http.StatusNotFound, "Колоду не знайдено")
 		return
 	}
 	if err != nil {
 		log.Printf("[WordPicker] importCsv deck check error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -345,14 +345,14 @@ func (s *Server) handleImportCsv(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if strings.TrimSpace(body.CsvText) == "" {
-		writeError(w, http.StatusBadRequest, "CSV-файл пуст")
+		writeError(w, http.StatusBadRequest, "CSV-файл порожній")
 		return
 	}
 
 	delimiter := ""
 	if body.Delimiter != "" && body.Delimiter != "auto" {
 		if !csvutil.IsValidDelimiter(body.Delimiter) {
-			writeError(w, http.StatusBadRequest, "Некорректный разделитель CSV")
+			writeError(w, http.StatusBadRequest, "Некоректний роздільник CSV")
 			return
 		}
 		delimiter = body.Delimiter
@@ -362,7 +362,7 @@ func (s *Server) handleImportCsv(w http.ResponseWriter, r *http.Request) {
 
 	rows := csvutil.Parse(body.CsvText, delimiter, 0)
 	if len(rows) == 0 {
-		writeError(w, http.StatusBadRequest, "В CSV не найдено ни одной строки с данными")
+		writeError(w, http.StatusBadRequest, "У CSV не знайдено жодного рядка з даними")
 		return
 	}
 
@@ -386,7 +386,7 @@ func (s *Server) handleImportCsv(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if frontCol == backCol {
-		writeError(w, http.StatusBadRequest, "Колонки для лицевой и обратной стороны должны различаться")
+		writeError(w, http.StatusBadRequest, "Колонки для лицьової та зворотної сторін мають відрізнятися")
 		return
 	}
 
@@ -455,14 +455,14 @@ func (s *Server) handleImportCsv(w http.ResponseWriter, r *http.Request) {
 
 			if front == "" || back == "" {
 				if len(resp.Errors) < 25 {
-					resp.Errors = append(resp.Errors, fmt.Sprintf("Строка %d: отсутствует лицевая или обратная сторона", lineNum))
+					resp.Errors = append(resp.Errors, fmt.Sprintf("Рядок %d: відсутня лицьова або зворотна сторона", lineNum))
 				}
 				continue
 			}
 
 			if utf8.RuneCountInString(front) > 2000 || utf8.RuneCountInString(back) > 2000 || utf8.RuneCountInString(note) > 2000 {
 				if len(resp.Errors) < 25 {
-					resp.Errors = append(resp.Errors, fmt.Sprintf("Строка %d: текст превышает 2000 символов", lineNum))
+					resp.Errors = append(resp.Errors, fmt.Sprintf("Рядок %d: текст перевищує 2000 символів", lineNum))
 				}
 				continue
 			}
@@ -494,7 +494,7 @@ func (s *Server) handleImportCsv(w http.ResponseWriter, r *http.Request) {
 	})
 	if err != nil {
 		log.Printf("[WordPicker] importCsv tx error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -505,19 +505,19 @@ func (s *Server) handleExportCsv(w http.ResponseWriter, r *http.Request) {
 	user := currentUser(r)
 	deckID, ok := parseIDParam(r.PathValue("id"))
 	if !ok {
-		writeError(w, http.StatusBadRequest, "Некорректный идентификатор колоды")
+		writeError(w, http.StatusBadRequest, "Некоректний ідентифікатор колоди")
 		return
 	}
 
 	var deckName string
 	err := s.db.QueryRow(`SELECT name FROM decks WHERE id = ? AND user_id = ?`, deckID, user.ID).Scan(&deckName)
 	if errors.Is(err, sql.ErrNoRows) {
-		writeError(w, http.StatusNotFound, "Колода не найдена")
+		writeError(w, http.StatusNotFound, "Колоду не знайдено")
 		return
 	}
 	if err != nil {
 		log.Printf("[WordPicker] exportCsv deck lookup error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -527,7 +527,7 @@ func (s *Server) handleExportCsv(w http.ResponseWriter, r *http.Request) {
 	)
 	if err != nil {
 		log.Printf("[WordPicker] exportCsv cards query error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 	defer rows.Close()
@@ -537,7 +537,7 @@ func (s *Server) handleExportCsv(w http.ResponseWriter, r *http.Request) {
 		var er csvutil.ExportRow
 		if err := rows.Scan(&er.Front, &er.Back, &er.Note); err != nil {
 			log.Printf("[WordPicker] exportCsv scan error: %v", err)
-			writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+			writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 			return
 		}
 		exportRows = append(exportRows, er)

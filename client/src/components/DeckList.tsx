@@ -44,7 +44,7 @@ export function DeckList({
     e.preventDefault();
     const trimmedName = newName.trim();
     if (!trimmedName) {
-      setCreateError('Введите название стопки.');
+      setCreateError('Введіть назву колоди.');
       return;
     }
 
@@ -60,7 +60,7 @@ export function DeckList({
       setShowCreateForm(false);
       await onRefresh();
     } catch (err) {
-      setCreateError(err instanceof ApiError ? err.message : 'Не удалось создать стопку.');
+      setCreateError(err instanceof ApiError ? err.message : 'Не вдалося створити колоду.');
     } finally {
       setCreating(false);
     }
@@ -73,7 +73,7 @@ export function DeckList({
       await api.createSampleDeck();
       await onRefresh();
     } catch (err) {
-      setSampleError(err instanceof ApiError ? err.message : 'Не удалось загрузить пример стопки.');
+      setSampleError(err instanceof ApiError ? err.message : 'Не вдалося завантажити приклад колоди.');
     } finally {
       setLoadingSample(false);
     }
@@ -86,20 +86,20 @@ export function DeckList({
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
           {[
             {
-              label: 'Сегодня пройдено',
+              label: 'Сьогодні пройдено',
               value: stats ? String(stats.reviewedToday) : '—',
               sub:
                 stats && stats.retentionRateToday !== null
-                  ? `точность ${Math.round(stats.retentionRateToday)}%`
+                  ? `точність ${Math.round(stats.retentionRateToday)}%`
                   : null,
             },
             {
-              label: 'К повторению',
+              label: 'До повторення',
               value: stats ? String(stats.totalDue) : '—',
-              sub: stats ? `всего ${stats.totalCards}` : null,
+              sub: stats ? `усього ${stats.totalCards}` : null,
             },
             {
-              label: 'Освоено',
+              label: 'Засвоєно',
               value: stats ? String(stats.masteredCards) : '—',
               sub:
                 stats && stats.totalCards > 0
@@ -107,9 +107,9 @@ export function DeckList({
                   : null,
             },
             {
-              label: 'Серия (дней)',
+              label: 'Серія (днів)',
               value: stats ? String(stats.streakDays) : '—',
-              sub: stats && stats.streakDays > 0 ? 'подряд' : null,
+              sub: stats && stats.streakDays > 0 ? 'поспіль' : null,
             },
           ].map((stat) => (
             <div
@@ -144,12 +144,12 @@ export function DeckList({
             className="text-xl font-semibold tracking-[-0.025em]"
             style={{ color: 'var(--ink-primary)' }}
           >
-            Стопки карточек
+            Колоди карток
           </h1>
           <p className="mt-0.5 text-xs" style={{ color: 'var(--ink-muted)' }}>
             {decks.length > 0
-              ? 'Выберите стопку, чтобы начать повторение'
-              : 'Создайте стопку вручную или загрузите слова из CSV'}
+              ? 'Оберіть колоду, щоб почати повторення'
+              : 'Створіть колоду вручну або завантажте слова з CSV'}
           </p>
         </div>
 
@@ -160,7 +160,7 @@ export function DeckList({
             className="wp-btn-secondary text-sm"
           >
             <FileSpreadsheet className="h-4 w-4" strokeWidth={1.75} />
-            <span>Импорт CSV</span>
+            <span>Імпорт CSV</span>
           </button>
           <button
             type="button"
@@ -171,7 +171,7 @@ export function DeckList({
             className="wp-btn-primary text-sm"
           >
             <Plus className="h-4 w-4" strokeWidth={2} />
-            <span>Новая стопка</span>
+            <span>Нова колода</span>
           </button>
         </div>
       </section>
@@ -184,13 +184,13 @@ export function DeckList({
         >
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-sm font-semibold" style={{ color: 'var(--ink-primary)' }}>
-              Новая стопка
+              Нова колода
             </h2>
             <button
               type="button"
               onClick={() => setShowCreateForm(false)}
               className="wp-btn-icon -mr-2"
-              aria-label="Закрыть форму"
+              aria-label="Закрити форму"
             >
               <X className="h-4 w-4" />
             </button>
@@ -203,7 +203,7 @@ export function DeckList({
                 className="mb-1.5 block text-xs font-medium"
                 style={{ color: 'var(--ink-secondary)' }}
               >
-                Название
+                Назва
               </label>
               <input
                 id="new-deck-name"
@@ -211,7 +211,7 @@ export function DeckList({
                 autoFocus
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                placeholder="Например, Английский B2"
+                placeholder="Наприклад, Англійська B2"
                 className="wp-input"
               />
             </div>
@@ -222,14 +222,14 @@ export function DeckList({
                 className="mb-1.5 block text-xs font-medium"
                 style={{ color: 'var(--ink-secondary)' }}
               >
-                Описание <span style={{ color: 'var(--ink-muted)' }}>(необязательно)</span>
+                Опис <span style={{ color: 'var(--ink-muted)' }}>(необов’язково)</span>
               </label>
               <input
                 id="new-deck-desc"
                 type="text"
                 value={newDesc}
                 onChange={(e) => setNewDesc(e.target.value)}
-                placeholder="Слова из статей и книг"
+                placeholder="Слова зі статей і книжок"
                 className="wp-input"
               />
             </div>
@@ -247,11 +247,11 @@ export function DeckList({
               onClick={() => setShowCreateForm(false)}
               className="wp-btn-secondary text-sm"
             >
-              Отмена
+              Скасувати
             </button>
             <button type="submit" disabled={creating} className="wp-btn-primary text-sm">
               {creating && <Loader2 className="h-4 w-4 animate-spin" />}
-              <span>Создать</span>
+              <span>Створити</span>
             </button>
           </div>
         </form>
@@ -285,13 +285,13 @@ export function DeckList({
             className="mt-4 text-lg font-semibold tracking-[-0.02em]"
             style={{ color: 'var(--ink-primary)' }}
           >
-            Пока нет ни одной стопки
+            Поки немає жодної колоди
           </h2>
           <p
             className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed"
             style={{ color: 'var(--ink-secondary)' }}
           >
-            Импортируйте готовый список слов из CSV-файла или начните с примера стопки, чтобы попробовать алгоритм
+            Імпортуйте готовий список слів із CSV-файлу або почніть із прикладу колоди, щоб спробувати алгоритм
             FSRS-5.
           </p>
 
@@ -308,7 +308,7 @@ export function DeckList({
               className="wp-btn-primary w-full sm:w-auto"
             >
               <FileSpreadsheet className="h-4 w-4" strokeWidth={1.75} />
-              <span>Импортировать CSV</span>
+              <span>Імпортувати CSV</span>
             </button>
             <button
               type="button"
@@ -321,7 +321,7 @@ export function DeckList({
               ) : (
                 <Sparkles className="h-4 w-4" strokeWidth={1.75} />
               )}
-              <span>Загрузить пример стопки</span>
+              <span>Завантажити приклад колоди</span>
             </button>
           </div>
         </div>
@@ -364,7 +364,7 @@ export function DeckList({
                             color: 'var(--accent-ink)',
                           }}
                         >
-                          К повторению: {deck.dueCount}
+                          До повторення: {deck.dueCount}
                         </span>
                       ) : (
                         <span
@@ -374,7 +374,7 @@ export function DeckList({
                             color: 'var(--ink-muted)',
                           }}
                         >
-                          {deck.totalCards === 0 ? 'Пустая' : 'На сегодня всё'}
+                          {deck.totalCards === 0 ? 'Порожня' : 'На сьогодні все'}
                         </span>
                       )}
                     </div>
@@ -393,11 +393,11 @@ export function DeckList({
                       className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs tabular-nums"
                       style={{ color: 'var(--ink-muted)' }}
                     >
-                      <span>Всего: {formatCardCount(deck.totalCards)}</span>
-                      {deck.newCount > 0 && <span>Новых: {deck.newCount}</span>}
+                      <span>Усього: {formatCardCount(deck.totalCards)}</span>
+                      {deck.newCount > 0 && <span>Нових: {deck.newCount}</span>}
                       {deck.masteredCount > 0 && (
                         <span>
-                          Освоено: {deck.masteredCount} ({masteryPct}%)
+                          Засвоєно: {deck.masteredCount} ({masteryPct}%)
                         </span>
                       )}
                     </div>
@@ -406,7 +406,7 @@ export function DeckList({
                     <div
                       className="mt-3 h-1 w-full overflow-hidden rounded-full"
                       style={{ backgroundColor: 'var(--bg-active)' }}
-                      aria-label={`Освоено ${masteryPct}%`}
+                      aria-label={`Засвоєно ${masteryPct}%`}
                     >
                       <div
                         className="h-full rounded-full transition-all duration-300"
@@ -429,19 +429,19 @@ export function DeckList({
                         type="button"
                         onClick={() => onOpenDetail(deck)}
                         className="wp-btn-icon px-2.5 gap-1.5 text-xs font-medium"
-                        aria-label={`Карточки стопки ${deck.name}`}
-                        title="Карточки и настройки"
+                        aria-label={`Картки колоди ${deck.name}`}
+                        title="Картки та налаштування"
                       >
                         <SlidersHorizontal className="h-4 w-4" strokeWidth={1.75} />
-                        <span className="sm:hidden">Карточки</span>
+                        <span className="sm:hidden">Картки</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => onOpenCsvImport(deck.id)}
                         className="wp-btn-icon px-2.5 gap-1.5 text-xs font-medium"
-                        aria-label={`Импорт CSV в стопку ${deck.name}`}
-                        title="Импорт CSV"
+                        aria-label={`Імпорт CSV до колоди ${deck.name}`}
+                        title="Імпорт CSV"
                       >
                         <FileSpreadsheet className="h-4 w-4" strokeWidth={1.75} />
                         <span className="sm:hidden">CSV</span>
@@ -453,7 +453,7 @@ export function DeckList({
                       onClick={() => onSelectStudy(deck)}
                       className={hasDue ? 'wp-btn-primary text-sm px-4' : 'wp-btn-secondary text-sm px-4'}
                     >
-                      <span>Учить</span>
+                      <span>Вчити</span>
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.8} />
                     </button>
                   </div>

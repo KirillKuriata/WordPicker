@@ -21,7 +21,7 @@ func (s *Server) handleAuthMe(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) handleAuthRegister(w http.ResponseWriter, r *http.Request) {
 	if !s.cfg.AllowRegistration {
-		writeError(w, http.StatusForbidden, "Регистрация новых аккаунтов отключена администратором")
+		writeError(w, http.StatusForbidden, "Реєстрацію нових акаунтів вимкнено адміністратором")
 		return
 	}
 
@@ -36,16 +36,16 @@ func (s *Server) handleAuthRegister(w http.ResponseWriter, r *http.Request) {
 
 	email := auth.NormalizeEmail(body.Email)
 	if !auth.IsValidEmail(email) {
-		writeError(w, http.StatusBadRequest, "Укажите корректный email")
+		writeError(w, http.StatusBadRequest, "Вкажіть коректний email")
 		return
 	}
 	passLen := utf8.RuneCountInString(body.Password)
 	if passLen < 6 {
-		writeError(w, http.StatusBadRequest, "Пароль должен быть не короче 6 символов")
+		writeError(w, http.StatusBadRequest, "Пароль має містити щонайменше 6 символів")
 		return
 	}
 	if passLen > 200 {
-		writeError(w, http.StatusBadRequest, "Пароль слишком длинный")
+		writeError(w, http.StatusBadRequest, "Пароль занадто довгий")
 		return
 	}
 
@@ -54,7 +54,7 @@ func (s *Server) handleAuthRegister(w http.ResponseWriter, r *http.Request) {
 		if at := strings.IndexByte(email, '@'); at > 0 {
 			name = email[:at]
 		} else {
-			name = "Пользователь"
+			name = "Користувач"
 		}
 	}
 	if runes := []rune(name); len(runes) > 80 {
@@ -64,19 +64,19 @@ func (s *Server) handleAuthRegister(w http.ResponseWriter, r *http.Request) {
 	var existingID int64
 	err := s.db.QueryRow(`SELECT id FROM users WHERE email = ?`, email).Scan(&existingID)
 	if err == nil {
-		writeError(w, http.StatusConflict, "Этот email уже зарегистрирован")
+		writeError(w, http.StatusConflict, "Цей email уже зареєстровано")
 		return
 	}
 	if !errors.Is(err, sql.ErrNoRows) {
 		log.Printf("[WordPicker] register check error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
 	passwordHash, err := auth.HashPassword(body.Password)
 	if err != nil {
 		log.Printf("[WordPicker] hash password error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -88,11 +88,11 @@ func (s *Server) handleAuthRegister(w http.ResponseWriter, r *http.Request) {
 	)
 	if err != nil {
 		if strings.Contains(err.Error(), "UNIQUE") {
-			writeError(w, http.StatusConflict, "Этот email уже зарегистрирован")
+			writeError(w, http.StatusConflict, "Цей email уже зареєстровано")
 			return
 		}
 		log.Printf("[WordPicker] insert user error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -100,7 +100,7 @@ func (s *Server) handleAuthRegister(w http.ResponseWriter, r *http.Request) {
 	token, expiresAt, err := auth.CreateSession(s.db, userID, s.cfg.SessionTTLDays)
 	if err != nil {
 		log.Printf("[WordPicker] create session error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
@@ -126,7 +126,7 @@ func (s *Server) handleAuthLogin(w http.ResponseWriter, r *http.Request) {
 
 	email := auth.NormalizeEmail(body.Email)
 	if email == "" || body.Password == "" {
-		writeError(w, http.StatusBadRequest, "Укажите email и пароль")
+		writeError(w, http.StatusBadRequest, "Вкажіть email і пароль")
 		return
 	}
 
@@ -139,24 +139,24 @@ func (s *Server) handleAuthLogin(w http.ResponseWriter, r *http.Request) {
 		email,
 	).Scan(&user.ID, &user.Email, &user.Name, &passwordHash, &user.CreatedAt)
 	if errors.Is(err, sql.ErrNoRows) {
-		writeError(w, http.StatusUnauthorized, "Неверный email или пароль")
+		writeError(w, http.StatusUnauthorized, "Невірний email або пароль")
 		return
 	}
 	if err != nil {
 		log.Printf("[WordPicker] login query error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 
 	if !auth.VerifyPassword(body.Password, passwordHash) {
-		writeError(w, http.StatusUnauthorized, "Неверный email или пароль")
+		writeError(w, http.StatusUnauthorized, "Невірний email або пароль")
 		return
 	}
 
 	token, expiresAt, err := auth.CreateSession(s.db, user.ID, s.cfg.SessionTTLDays)
 	if err != nil {
 		log.Printf("[WordPicker] login session error: %v", err)
-		writeError(w, http.StatusInternalServerError, "Внутренняя ошибка сервера")
+		writeError(w, http.StatusInternalServerError, "Внутрішня помилка сервера")
 		return
 	}
 

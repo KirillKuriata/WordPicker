@@ -39,17 +39,17 @@ export function MethodModal({ onClose }: MethodModalProps) {
         >
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.08em]" style={{ color: 'var(--ink-muted)' }}>
-              Алгоритм памяти
+              Алгоритм пам’яті
             </p>
             <h2
               id="method-modal-title"
               className="mt-0.5 text-lg font-semibold tracking-[-0.02em]"
               style={{ color: 'var(--ink-primary)' }}
             >
-              Как работает FSRS-5
+              Як працює FSRS-5
             </h2>
           </div>
-          <button type="button" onClick={onClose} className="wp-btn-icon" aria-label="Закрыть">
+          <button type="button" onClick={onClose} className="wp-btn-icon" aria-label="Закрити">
             <X className="h-5 w-5" strokeWidth={1.75} />
           </button>
         </div>
@@ -57,8 +57,8 @@ export function MethodModal({ onClose }: MethodModalProps) {
         <div className="max-h-[75dvh] space-y-5 overflow-y-auto px-5 py-5 pb-safe-4 text-sm leading-relaxed sm:px-6 sm:pb-6">
           <p style={{ color: 'var(--ink-secondary)' }}>
             <strong style={{ color: 'var(--ink-primary)' }}>FSRS-5</strong> (Free Spaced Repetition Scheduler) —
-            современный алгоритм интервальных повторений, обученный на сотнях миллионов реальных повторений. В отличие от
-            устаревших схем с фиксированными коэффициентами, он моделирует вашу память по трём параметрам{' '}
+            сучасний алгоритм інтервальних повторень, навчений на сотнях мільйонів реальних повторень. На відміну від
+            застарілих схем із фіксованими коефіцієнтами, він моделює вашу пам’ять за трьома параметрами{' '}
             <strong style={{ color: 'var(--ink-primary)' }}>DSR</strong>:
           </p>
 
@@ -66,18 +66,18 @@ export function MethodModal({ onClose }: MethodModalProps) {
             {[
               {
                 code: 'D',
-                title: 'Сложность (Difficulty)',
-                desc: 'Насколько непроста конкретная карточка лично для вас. Сложные слова возвращаются чаще.',
+                title: 'Складність (Difficulty)',
+                desc: 'Наскільки непростою є конкретна картка особисто для вас. Складні слова повертаються частіше.',
               },
               {
                 code: 'S',
-                title: 'Стабильность (Stability)',
-                desc: 'Число дней, за которое вероятность вспомнить карточку падает со 100% до 90%.',
+                title: 'Стабільність (Stability)',
+                desc: 'Кількість днів, за яку ймовірність згадати картку падає зі 100% до 90%.',
               },
               {
                 code: 'R',
-                title: 'Вероятность вспоминания (Retrievability)',
-                desc: 'Оценка шанса вспомнить ответ прямо сейчас. Карточка показывается ровно в момент, когда пора укрепить след памяти.',
+                title: 'Ймовірність пригадування (Retrievability)',
+                desc: 'Оцінка шансу згадати відповідь просто зараз. Картка показується саме тоді, коли час зміцнити слід у пам’яті.',
               },
             ].map((item) => (
               <div
@@ -111,7 +111,7 @@ export function MethodModal({ onClose }: MethodModalProps) {
 
           <div className="space-y-2.5">
             <h3 className="text-xs font-semibold uppercase tracking-[0.06em]" style={{ color: 'var(--ink-muted)' }}>
-              Три оценки после переворота
+              Три оцінки після перевороту
             </h3>
             <div className="space-y-2">
               <div className="flex items-start gap-2.5">
@@ -120,8 +120,8 @@ export function MethodModal({ onClose }: MethodModalProps) {
                   style={{ backgroundColor: 'var(--rate-1-dot)' }}
                 />
                 <p className="text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                  <strong style={{ color: 'var(--ink-primary)' }}>Неправильно (1)</strong> — ответ не вспомнился.
-                  Карточка возвращается в короткий шаг повторения через несколько минут, а её сложность растёт.
+                  <strong style={{ color: 'var(--ink-primary)' }}>Неправильно (1)</strong> — відповідь не згадалася.
+                  Картка повертається на короткий крок повторення за кілька хвилин, а її складність зростає.
                 </p>
               </div>
               <div className="flex items-start gap-2.5">
@@ -130,8 +130,8 @@ export function MethodModal({ onClose }: MethodModalProps) {
                   style={{ backgroundColor: 'var(--rate-2-dot)' }}
                 />
                 <p className="text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                  <strong style={{ color: 'var(--ink-primary)' }}>Почти правильно (2)</strong> — вспомнили с усилием
-                  или неточностью. Интервал увеличивается осторожно, чтобы закрепить материал.
+                  <strong style={{ color: 'var(--ink-primary)' }}>Майже правильно (2)</strong> — згадали із зусиллям
+                  або неточністю. Інтервал збільшується обережно, щоб закріпити матеріал.
                 </p>
               </div>
               <div className="flex items-start gap-2.5">
@@ -140,8 +140,8 @@ export function MethodModal({ onClose }: MethodModalProps) {
                   style={{ backgroundColor: 'var(--rate-3-dot)' }}
                 />
                 <p className="text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                  <strong style={{ color: 'var(--ink-primary)' }}>Правильно (3)</strong> — уверенный и точный ответ.
-                  Стабильность заметно растёт, а следующий показ отодвигается на оптимальный срок.
+                  <strong style={{ color: 'var(--ink-primary)' }}>Правильно (3)</strong> — впевнена та точна відповідь.
+                  Стабільність помітно зростає, а наступний показ переноситься на оптимальний термін.
                 </p>
               </div>
             </div>
@@ -155,13 +155,13 @@ export function MethodModal({ onClose }: MethodModalProps) {
               color: 'var(--ink-secondary)',
             }}
           >
-            <strong style={{ color: 'var(--ink-primary)' }}>Цель 90% вспоминания</strong> — золотой баланс: вы не
-            тратите время на слишком частые повторения уже знакомых слов, но и не забываете их до того, как они снова
-            появятся в стопке.
+            <strong style={{ color: 'var(--ink-primary)' }}>Ціль 90% пригадування</strong> — золотий баланс: ви не
+            витрачаєте час на занадто часті повторення вже знайомих слів, але й не забуваєте їх до того, як вони знову
+            з’являться в колоді.
           </div>
 
           <button type="button" onClick={onClose} className="wp-btn-primary w-full">
-            Понятно
+            Зрозуміло
           </button>
         </div>
       </div>
