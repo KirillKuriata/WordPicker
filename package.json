@@ -1,0 +1,16 @@
+{
+  "name": "wordpicker",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Minimalist FSRS-5 spaced repetition flashcard PWA (Go backend + React PWA)",
+  "scripts": {
+    "install:all": "npm --prefix client install && cd server && go mod download",
+    "dev:server": "cd server && go run ./cmd/wordpicker",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "build:server": "cd server && go build -o bin/ ./cmd/wordpicker",
+    "build": "npm run build:client && npm run build:server",
+    "test": "cd server && go test -v -cover ./...",
+    "start": "cd server && go run ./cmd/wordpicker"
+  }
+}

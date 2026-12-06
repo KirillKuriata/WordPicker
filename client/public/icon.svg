@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#27272A"/>
+  <!-- Back card (subtle rotated stack) -->
+  <rect x="138" y="128" width="248" height="176" rx="26" fill="#3F3F46" transform="rotate(-7 262 216)"/>
+  <!-- Middle card -->
+  <rect x="132" y="156" width="248" height="176" rx="26" fill="#71717A" transform="rotate(3 256 244)"/>
+  <!-- Front card -->
+  <rect x="128" y="182" width="256" height="184" rx="28" fill="#FAFAFA"/>
+  <!-- Minimalist typographic lines on front card -->
+  <rect x="176" y="244" width="160" height="18" rx="9" fill="#27272A"/>
+  <rect x="204" y="282" width="104" height="12" rx="6" fill="#A1A1AA"/>
+</svg>

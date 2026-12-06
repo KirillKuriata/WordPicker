@@ -1,0 +1,46 @@
+services:
+  wordpicker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wordpicker
+    restart: unless-stopped
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${PORT:-3000}:3000"
+    volumes:
+      - wordpicker_data:/app/data
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATA_DIR: /app/data
+      STATIC_DIR: /app/client/dist
+      TRUST_PROXY: "${TRUST_PROXY:-true}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-auto}"
+      SESSION_TTL_DAYS: "${SESSION_TTL_DAYS:-30}"
+      ALLOW_REGISTRATION: "${ALLOW_REGISTRATION:-true}"
+
+  # Optional: containerized Tailscale sidecar (alternative to host-level `tailscale serve --bg 3000`).
+  # Start with: docker compose --profile tailscale up -d --build
+  # Requires TS_AUTHKEY in .env (generate an auth key in Tailscale Admin Console).
+  tailscale:
+    image: tailscale/tailscale:latest
+    container_name: wordpicker-tailscale
+    profiles:
+      - tailscale
+    hostname: "${TS_HOSTNAME:-wordpicker}"
+    restart: unless-stopped
+    depends_on:
+      wordpicker:
+        condition: service_healthy
+    environment:
+      TS_AUTHKEY: "${TS_AUTHKEY:?Set TS_AUTHKEY in .env to use the tailscale profile}"
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_USERSPACE: "true"
+      TS_SERVE_CONFIG: /config/tailscale-serve.json
+    volumes:
+      - tailscale_state:/var/lib/tailscale
+      - ./deploy/tailscale-serve.json:/config/tailscale-serve.json:ro
+
+volumes:
+  wordpicker_data:
+  tailscale_state:
