@@ -39,10 +39,10 @@ func TestNewCardRatings123(t *testing.T) {
 	r2 := ReviewCard(newCard, RatingHard, now)
 	r3 := ReviewCard(newCard, RatingGood, now)
 
-	if r1.State != StateLearning || r1.IntervalLabel != "1 мин" || !almostEqual(r1.Stability, W[0], 1e-9) {
+	if r1.State != StateLearning || r1.IntervalLabel != "1 хв" || !almostEqual(r1.Stability, W[0], 1e-9) {
 		t.Errorf("unexpected rating 1 result: %+v", r1)
 	}
-	if r2.State != StateLearning || r2.IntervalLabel != "10 мин" || !almostEqual(r2.Stability, W[1], 1e-9) {
+	if r2.State != StateLearning || r2.IntervalLabel != "10 хв" || !almostEqual(r2.Stability, W[1], 1e-9) {
 		t.Errorf("unexpected rating 2 result: %+v", r2)
 	}
 	if r3.State != StateReview || r3.IntervalLabel != "3 дн" || !almostEqual(r3.Stability, W[2], 1e-9) {
@@ -80,7 +80,7 @@ func TestReviewRecallHardVsGoodAndLapse(t *testing.T) {
 	if resHard.State != StateReview || resHard.ScheduledDays > resGood.ScheduledDays {
 		t.Errorf("expected Hard scheduledDays (%v) <= Good scheduledDays (%v)", resHard.ScheduledDays, resGood.ScheduledDays)
 	}
-	if resAgain.State != StateRelearning || resAgain.Lapses != 1 || resAgain.IntervalLabel != "5 мин" {
+	if resAgain.State != StateRelearning || resAgain.Lapses != 1 || resAgain.IntervalLabel != "5 хв" {
 		t.Errorf("unexpected lapse result: %+v", resAgain)
 	}
 	if resAgain.Stability >= card.Stability {
@@ -123,28 +123,28 @@ func TestLearningGraduationAndDifficultyClamping(t *testing.T) {
 	}
 }
 
-func TestFormatIntervalRuAndPreviewRatings(t *testing.T) {
+func TestFormatIntervalUkAndPreviewRatings(t *testing.T) {
 	cases := []struct {
 		ms   int64
 		want string
 	}{
-		{30 * 1000, "1 мин"},
-		{5 * MinuteMs, "5 мин"},
-		{4 * HourMs, "4 ч"},
+		{30 * 1000, "1 хв"},
+		{5 * MinuteMs, "5 хв"},
+		{4 * HourMs, "4 год"},
 		{3 * DayMs, "3 дн"},
-		{45 * DayMs, "1.5 мес"},
-		{330 * DayMs, "11 мес"},
-		{400 * DayMs, "1.1 г"},
+		{45 * DayMs, "1.5 міс"},
+		{330 * DayMs, "11 міс"},
+		{400 * DayMs, "1.1 р"},
 	}
 	for _, tc := range cases {
-		if got := FormatIntervalRu(tc.ms); got != tc.want {
-			t.Errorf("FormatIntervalRu(%d) = %q, want %q", tc.ms, got, tc.want)
+		if got := FormatIntervalUk(tc.ms); got != tc.want {
+			t.Errorf("FormatIntervalUk(%d) = %q, want %q", tc.ms, got, tc.want)
 		}
 	}
 
 	now := time.Date(2026, 6, 1, 12, 0, 0, 0, time.UTC)
 	previews := PreviewRatings(CardSnapshot{State: StateNew}, now)
-	if previews[1].IntervalLabel != "1 мин" || previews[2].IntervalLabel != "10 мин" || previews[3].IntervalLabel != "3 дн" {
+	if previews[1].IntervalLabel != "1 хв" || previews[2].IntervalLabel != "10 хв" || previews[3].IntervalLabel != "3 дн" {
 		t.Errorf("unexpected previews: %+v", previews)
 	}
 }

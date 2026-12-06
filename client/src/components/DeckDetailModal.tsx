@@ -69,7 +69,7 @@ export function DeckDetailModal({
         setDeck(res.deck);
         setCards(res.cards);
       } catch (err) {
-        setError(err instanceof ApiError ? err.message : 'Не удалось загрузить карточки.');
+        setError(err instanceof ApiError ? err.message : 'Не вдалося завантажити картки.');
       } finally {
         setLoading(false);
       }
@@ -97,7 +97,7 @@ export function DeckDetailModal({
     e.preventDefault();
     const trimmed = deckName.trim();
     if (!trimmed) {
-      setError('Название стопки не может быть пустым.');
+      setError('Назва колоди не може бути порожньою.');
       return;
     }
     setSavingDeck(true);
@@ -111,7 +111,7 @@ export function DeckDetailModal({
       setEditingDeck(false);
       await onDataChanged();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Не удалось обновить стопку.');
+      setError(err instanceof ApiError ? err.message : 'Не вдалося оновити колоду.');
     } finally {
       setSavingDeck(false);
     }
@@ -125,7 +125,7 @@ export function DeckDetailModal({
       await onDeckDeleted(deck.id);
       onClose();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Не удалось удалить стопку.');
+      setError(err instanceof ApiError ? err.message : 'Не вдалося видалити колоду.');
       setDeletingDeck(false);
     }
   };
@@ -133,7 +133,7 @@ export function DeckDetailModal({
   const handleAddCard = async (e: FormEvent) => {
     e.preventDefault();
     if (!addFront.trim() || !addBack.trim()) {
-      setError('Заполните лицевую и обратную стороны карточки.');
+      setError('Заповніть лицьову та зворотну сторони картки.');
       return;
     }
     setAddingCard(true);
@@ -150,7 +150,7 @@ export function DeckDetailModal({
       await fetchCards(searchQuery);
       await onDataChanged();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Не удалось добавить карточку.');
+      setError(err instanceof ApiError ? err.message : 'Не вдалося додати картку.');
     } finally {
       setAddingCard(false);
     }
@@ -166,7 +166,7 @@ export function DeckDetailModal({
 
   const handleSaveCard = async (cardId: number) => {
     if (!editFront.trim() || !editBack.trim()) {
-      setError('Лицевая и обратная стороны не могут быть пустыми.');
+      setError('Лицьова та зворотна сторони не можуть бути порожніми.');
       return;
     }
     setSavingCardId(cardId);
@@ -181,7 +181,7 @@ export function DeckDetailModal({
       setEditingCardId(null);
       await onDataChanged();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Не удалось сохранить изменения.');
+      setError(err instanceof ApiError ? err.message : 'Не вдалося зберегти зміни.');
     } finally {
       setSavingCardId(null);
     }
@@ -196,7 +196,7 @@ export function DeckDetailModal({
       setDeck((d) => ({ ...d, totalCards: Math.max(0, d.totalCards - 1) }));
       await onDataChanged();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Не удалось удалить карточку.');
+      setError(err instanceof ApiError ? err.message : 'Не вдалося видалити картку.');
     } finally {
       setDeletingCardId(null);
     }
@@ -243,8 +243,8 @@ export function DeckDetailModal({
                   setDeckDesc(deck.description);
                 }}
                 className="wp-btn-icon min-h-[34px] min-w-[34px]"
-                aria-label="Переименовать стопку"
-                title="Редактировать стопку"
+                aria-label="Перейменувати колоду"
+                title="Редагувати колоду"
               >
                 <Pencil className="h-3.5 w-3.5" strokeWidth={1.75} />
               </button>
@@ -254,7 +254,7 @@ export function DeckDetailModal({
               {deck.description ? ` · ${deck.description}` : ''}
             </p>
           </div>
-          <button type="button" onClick={onClose} className="wp-btn-icon -mr-1" aria-label="Закрыть">
+          <button type="button" onClick={onClose} className="wp-btn-icon -mr-1" aria-label="Закрити">
             <X className="h-5 w-5" strokeWidth={1.75} />
           </button>
         </div>
@@ -274,7 +274,7 @@ export function DeckDetailModal({
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>
-                    Название стопки
+                    Назва колоди
                   </label>
                   <input
                     type="text"
@@ -285,13 +285,13 @@ export function DeckDetailModal({
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>
-                    Описание
+                    Опис
                   </label>
                   <input
                     type="text"
                     value={deckDesc}
                     onChange={(e) => setDeckDesc(e.target.value)}
-                    placeholder="Необязательно"
+                    placeholder="Необов’язково"
                     className="wp-input"
                   />
                 </div>
@@ -302,7 +302,7 @@ export function DeckDetailModal({
                   onClick={() => setEditingDeck(false)}
                   className="wp-btn-secondary min-h-[40px] text-xs"
                 >
-                  Отмена
+                  Скасувати
                 </button>
                 <button
                   type="submit"
@@ -310,7 +310,7 @@ export function DeckDetailModal({
                   className="wp-btn-primary min-h-[40px] text-xs"
                 >
                   {savingDeck && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                  <span>Сохранить</span>
+                  <span>Зберегти</span>
                 </button>
               </div>
             </form>
@@ -324,7 +324,7 @@ export function DeckDetailModal({
               className="wp-btn-primary min-h-[40px] px-3.5 text-xs"
             >
               <Plus className="h-4 w-4" strokeWidth={2} />
-              <span>Добавить карточку</span>
+              <span>Додати картку</span>
             </button>
 
             <button
@@ -336,7 +336,7 @@ export function DeckDetailModal({
               className="wp-btn-secondary min-h-[40px] px-3 text-xs"
             >
               <FileSpreadsheet className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>Импорт CSV</span>
+              <span>Імпорт CSV</span>
             </button>
 
             <a
@@ -345,7 +345,7 @@ export function DeckDetailModal({
               className="wp-btn-secondary min-h-[40px] px-3 text-xs no-underline"
             >
               <Download className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span>Экспорт CSV</span>
+              <span>Експорт CSV</span>
             </a>
 
             <div className="ml-auto">
@@ -355,10 +355,10 @@ export function DeckDetailModal({
                   onClick={() => setConfirmDeleteDeck(true)}
                   className="wp-btn-icon px-2.5 gap-1.5 text-xs"
                   style={{ color: 'var(--rate-1-ink)' }}
-                  aria-label="Удалить стопку"
+                  aria-label="Видалити колоду"
                 >
                   <Trash2 className="h-4 w-4" strokeWidth={1.75} />
-                  <span className="hidden sm:inline">Удалить стопку</span>
+                  <span className="hidden sm:inline">Видалити колоду</span>
                 </button>
               ) : (
                 <div className="flex items-center gap-1.5">
@@ -369,14 +369,14 @@ export function DeckDetailModal({
                     className="wp-rate-1 inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 text-xs font-medium cursor-pointer"
                   >
                     {deletingDeck && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                    <span>Удалить навсегда</span>
+                    <span>Видалити назавжди</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmDeleteDeck(false)}
                     className="wp-btn-secondary min-h-[38px] px-2.5 text-xs"
                   >
-                    Отмена
+                    Скасувати
                   </button>
                 </div>
               )}
@@ -396,39 +396,39 @@ export function DeckDetailModal({
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>
-                    Лицевая сторона
+                    Лицьова сторона
                   </label>
                   <textarea
                     rows={2}
                     autoFocus
                     value={addFront}
                     onChange={(e) => setAddFront(e.target.value)}
-                    placeholder="Слово, фраза или вопрос"
+                    placeholder="Слово, фраза або питання"
                     className="wp-input resize-none"
                   />
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>
-                    Обратная сторона
+                    Зворотна сторона
                   </label>
                   <textarea
                     rows={2}
                     value={addBack}
                     onChange={(e) => setAddBack(e.target.value)}
-                    placeholder="Перевод или ответ"
+                    placeholder="Переклад або відповідь"
                     className="wp-input resize-none"
                   />
                 </div>
               </div>
               <div>
                 <label className="mb-1 block text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>
-                  Заметка / пример <span style={{ color: 'var(--ink-muted)' }}>(необязательно)</span>
+                  Примітка / приклад <span style={{ color: 'var(--ink-muted)' }}>(необов’язково)</span>
                 </label>
                 <input
                   type="text"
                   value={addNote}
                   onChange={(e) => setAddNote(e.target.value)}
-                  placeholder="Контекст или предложение с этим словом"
+                  placeholder="Контекст або речення з цим словом"
                   className="wp-input"
                 />
               </div>
@@ -438,7 +438,7 @@ export function DeckDetailModal({
                   onClick={() => setShowAddForm(false)}
                   className="wp-btn-secondary min-h-[40px] text-xs"
                 >
-                  Закрыть
+                  Закрити
                 </button>
                 <button
                   type="submit"
@@ -446,7 +446,7 @@ export function DeckDetailModal({
                   className="wp-btn-primary min-h-[40px] text-xs"
                 >
                   {addingCard && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-                  <span>Добавить</span>
+                  <span>Додати</span>
                 </button>
               </div>
             </form>
@@ -463,7 +463,7 @@ export function DeckDetailModal({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Поиск по карточкам…"
+              placeholder="Пошук за картками…"
               className="wp-input pl-10"
             />
           </div>
@@ -497,8 +497,8 @@ export function DeckDetailModal({
               }}
             >
               {searchQuery.trim()
-                ? 'По этому запросу карточек не найдено.'
-                : 'В этой стопке пока нет карточек.'}
+                ? 'За цим запитом карток не знайдено.'
+                : 'У цій колоді поки немає карток.'}
             </div>
           ) : (
             <div className="space-y-2">
@@ -520,14 +520,14 @@ export function DeckDetailModal({
                           type="text"
                           value={editFront}
                           onChange={(e) => setEditFront(e.target.value)}
-                          placeholder="Лицевая сторона"
+                          placeholder="Лицьова сторона"
                           className="wp-input"
                         />
                         <input
                           type="text"
                           value={editBack}
                           onChange={(e) => setEditBack(e.target.value)}
-                          placeholder="Обратная сторона"
+                          placeholder="Зворотна сторона"
                           className="wp-input"
                         />
                       </div>
@@ -535,7 +535,7 @@ export function DeckDetailModal({
                         type="text"
                         value={editNote}
                         onChange={(e) => setEditNote(e.target.value)}
-                        placeholder="Заметка (необязательно)"
+                        placeholder="Примітка (необов’язково)"
                         className="wp-input"
                       />
                       <div className="flex justify-end gap-2">
@@ -544,7 +544,7 @@ export function DeckDetailModal({
                           onClick={() => setEditingCardId(null)}
                           className="wp-btn-secondary min-h-[38px] px-3 text-xs"
                         >
-                          Отмена
+                          Скасувати
                         </button>
                         <button
                           type="button"
@@ -557,7 +557,7 @@ export function DeckDetailModal({
                           ) : (
                             <Check className="h-3.5 w-3.5" />
                           )}
-                          <span>Сохранить</span>
+                          <span>Зберегти</span>
                         </button>
                       </div>
                     </div>
@@ -603,7 +603,7 @@ export function DeckDetailModal({
                         {card.reps > 0 && (
                           <>
                             <span>·</span>
-                            <span>Повторений: {card.reps}</span>
+                            <span>Повторень: {card.reps}</span>
                           </>
                         )}
                       </div>
@@ -614,7 +614,7 @@ export function DeckDetailModal({
                         type="button"
                         onClick={() => startEditCard(card)}
                         className="wp-btn-icon min-h-[40px] min-w-[40px]"
-                        aria-label="Редактировать карточку"
+                        aria-label="Редагувати картку"
                       >
                         <Pencil className="h-4 w-4" strokeWidth={1.75} />
                       </button>
@@ -623,7 +623,7 @@ export function DeckDetailModal({
                         disabled={deletingCardId === card.id}
                         onClick={() => handleDeleteCard(card.id)}
                         className="wp-btn-icon min-h-[40px] min-w-[40px]"
-                        aria-label="Удалить карточку"
+                        aria-label="Видалити картку"
                       >
                         {deletingCardId === card.id ? (
                           <Loader2 className="h-4 w-4 animate-spin" />

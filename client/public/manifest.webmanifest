@@ -1,13 +1,13 @@
 {
-  "name": "WordPicker — Интервальные повторения",
+  "name": "WordPicker — Інтервальні повторення",
   "short_name": "WordPicker",
-  "description": "Минималистичное приложение для интервальных повторений карточек на базе FSRS-5",
+  "description": "Мінімалістичний застосунок для інтервальних повторень карток на базі FSRS-5",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#F4F4F5",
   "theme_color": "#F4F4F5",
-  "lang": "ru",
+  "lang": "uk",
   "icons": [
     {
       "src": "/icon-192.png",

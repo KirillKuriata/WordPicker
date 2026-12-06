@@ -99,7 +99,7 @@ export function CsvImportModal({
       } catch (err) {
         if (cancelled) return;
         setPreview(null);
-        setError(err instanceof ApiError ? err.message : 'Не удалось разобрать CSV.');
+        setError(err instanceof ApiError ? err.message : 'Не вдалося розібрати CSV.');
       } finally {
         if (!cancelled) setPreviewLoading(false);
       }
@@ -126,7 +126,7 @@ export function CsvImportModal({
         setTargetDeckValue(CREATE_NEW_DECK);
       }
     } catch {
-      setError('Не удалось прочитать файл. Убедитесь, что это текстовый CSV в кодировке UTF-8.');
+      setError('Не вдалося прочитати файл. Переконайтеся, що це текстовий CSV у кодуванні UTF-8.');
     }
   };
 
@@ -183,23 +183,23 @@ export function CsvImportModal({
   }, [preview, hasHeader]);
 
   const delimiterLabel = (d: CsvDelimiter) => {
-    if (d === ',') return 'запятая (,)';
-    if (d === ';') return 'точка с запятой (;)';
-    return 'табуляция (Tab)';
+    if (d === ',') return 'кома (,)';
+    if (d === ';') return 'крапка з комою (;)';
+    return 'табуляція (Tab)';
   };
 
   const handleImport = async () => {
     setError(null);
     if (!csvText.trim() || !preview) {
-      setError('Сначала выберите CSV-файл или вставьте текст.');
+      setError('Спочатку виберіть CSV-файл або вставте текст.');
       return;
     }
     if (columnCount < 2) {
-      setError('В CSV должно быть минимум 2 колонки: лицевая и обратная сторона.');
+      setError('У CSV має бути щонайменше 2 колонки: лицьова та зворотна сторона.');
       return;
     }
     if (frontCol === backCol) {
-      setError('Лицевая и обратная стороны должны находиться в разных колонках.');
+      setError('Лицьова та зворотна сторони мають бути в різних колонках.');
       return;
     }
 
@@ -211,7 +211,7 @@ export function CsvImportModal({
       if (targetDeckValue === CREATE_NEW_DECK) {
         const trimmedName = newDeckName.trim() || (fileName ? deckNameFromFilename(fileName) : '');
         if (!trimmedName) {
-          setError('Введите название новой стопки.');
+          setError('Введіть назву нової колоди.');
           setImporting(false);
           return;
         }
@@ -220,7 +220,7 @@ export function CsvImportModal({
         deckName = created.deck.name;
       } else {
         deckId = Number(targetDeckValue);
-        deckName = decks.find((d) => d.id === deckId)?.name ?? 'Стопка';
+        deckName = decks.find((d) => d.id === deckId)?.name ?? 'Колода';
       }
 
       const summary = await api.importCsv(deckId, {
@@ -236,7 +236,7 @@ export function CsvImportModal({
       setResult({ summary, deckId, deckName });
       await onImported(deckId);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'Не удалось импортировать карточки.');
+      setError(err instanceof ApiError ? err.message : 'Не вдалося імпортувати картки.');
     } finally {
       setImporting(false);
     }
@@ -272,13 +272,13 @@ export function CsvImportModal({
               className="text-lg font-semibold tracking-[-0.02em]"
               style={{ color: 'var(--ink-primary)' }}
             >
-              Импорт карточек из CSV
+              Імпорт карток із CSV
             </h2>
             <p className="mt-0.5 text-xs" style={{ color: 'var(--ink-muted)' }}>
-              Поддерживаются запятая, точка с запятой и табуляция (UTF-8)
+              Підтримуються кома, крапка з комою та табуляція (UTF-8)
             </p>
           </div>
-          <button type="button" onClick={onClose} className="wp-btn-icon" aria-label="Закрыть">
+          <button type="button" onClick={onClose} className="wp-btn-icon" aria-label="Закрити">
             <X className="h-5 w-5" strokeWidth={1.75} />
           </button>
         </div>
@@ -302,10 +302,10 @@ export function CsvImportModal({
                 className="mt-4 text-lg font-semibold tracking-[-0.02em]"
                 style={{ color: 'var(--ink-primary)' }}
               >
-                Импорт завершён
+                Імпорт завершено
               </h3>
               <p className="mt-1 text-sm" style={{ color: 'var(--ink-secondary)' }}>
-                Стопка «{result.deckName}» обновлена
+                Колоду «{result.deckName}» оновлено
               </p>
 
               <div
@@ -317,7 +317,7 @@ export function CsvImportModal({
               >
                 <div>
                   <div className="text-[11px]" style={{ color: 'var(--ink-muted)' }}>
-                    Добавлено
+                    Додано
                   </div>
                   <div
                     className="mt-0.5 text-xl font-semibold tabular-nums"
@@ -348,7 +348,7 @@ export function CsvImportModal({
                     color: 'var(--rate-2-ink)',
                   }}
                 >
-                  <div className="font-medium">Замечания ({result.summary.errors.length}):</div>
+                  <div className="font-medium">Зауваження ({result.summary.errors.length}):</div>
                   <ul className="mt-1 list-disc space-y-0.5 pl-4">
                     {result.summary.errors.slice(0, 5).map((msg, i) => (
                       <li key={i}>{msg}</li>
@@ -367,7 +367,7 @@ export function CsvImportModal({
                     }}
                     className="wp-btn-primary"
                   >
-                    Начать учить
+                    Почати вчити
                   </button>
                 )}
                 <button type="button" onClick={onClose} className="wp-btn-secondary">
@@ -385,7 +385,7 @@ export function CsvImportModal({
                     className="mb-1.5 block text-xs font-medium"
                     style={{ color: 'var(--ink-secondary)' }}
                   >
-                    Куда импортировать
+                    Куди імпортувати
                   </label>
                   <select
                     id="csv-target-deck"
@@ -398,7 +398,7 @@ export function CsvImportModal({
                         {d.name} ({d.totalCards})
                       </option>
                     ))}
-                    <option value={CREATE_NEW_DECK}>+ Создать новую стопку</option>
+                    <option value={CREATE_NEW_DECK}>+ Створити нову колоду</option>
                   </select>
                 </div>
 
@@ -409,14 +409,14 @@ export function CsvImportModal({
                       className="mb-1.5 block text-xs font-medium"
                       style={{ color: 'var(--ink-secondary)' }}
                     >
-                      Название новой стопки
+                      Назва нової колоди
                     </label>
                     <input
                       id="csv-new-deck-name"
                       type="text"
                       value={newDeckName}
                       onChange={(e) => setNewDeckName(e.target.value)}
-                      placeholder="Например, Английский C1"
+                      placeholder="Наприклад, Англійська C1"
                       className="wp-input"
                     />
                   </div>
@@ -464,7 +464,7 @@ export function CsvImportModal({
                     }
                   >
                     <FileText className="h-3.5 w-3.5" />
-                    <span>Вставить текст</span>
+                    <span>Вставити текст</span>
                   </button>
                 </div>
 
@@ -475,7 +475,7 @@ export function CsvImportModal({
                   style={{ color: 'var(--ink-secondary)' }}
                 >
                   <Download className="h-3.5 w-3.5" />
-                  <span>Скачать пример CSV</span>
+                  <span>Завантажити приклад CSV</span>
                 </button>
               </div>
 
@@ -526,16 +526,16 @@ export function CsvImportModal({
                         {fileName}
                       </p>
                       <p className="mt-0.5 text-xs" style={{ color: 'var(--ink-muted)' }}>
-                        Нажмите, чтобы выбрать другой файл
+                        Натисніть, щоб вибрати інший файл
                       </p>
                     </>
                   ) : (
                     <>
                       <p className="mt-3 text-sm font-medium" style={{ color: 'var(--ink-primary)' }}>
-                        Выберите файл CSV или перетащите его сюда
+                        Виберіть файл CSV або перетягніть його сюди
                       </p>
                       <p className="mt-1 text-xs" style={{ color: 'var(--ink-muted)' }}>
-                        На iPhone открывается приложение «Файлы» и iCloud Drive
+                        На iPhone відкривається застосунок «Файли» та iCloud Drive
                       </p>
                     </>
                   )}
@@ -549,7 +549,7 @@ export function CsvImportModal({
                       setFileName(null);
                       setCsvText(e.target.value);
                     }}
-                    placeholder={'ephemeral,мимолётный,Ephemeral beauty\nresilient,устойчивый,A resilient system'}
+                    placeholder={'ephemeral,швидкоплинний,Ephemeral beauty\nresilient,стійкий,A resilient system'}
                     className="wp-input font-mono text-[15px]"
                   />
                 </div>
@@ -559,7 +559,7 @@ export function CsvImportModal({
               {previewLoading && (
                 <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--ink-muted)' }}>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Анализируем структуру CSV…</span>
+                  <span>Аналізуємо структуру CSV…</span>
                 </div>
               )}
 
@@ -575,10 +575,10 @@ export function CsvImportModal({
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>
-                        Разделитель{' '}
+                        Роздільник{' '}
                         {delimiterMode === 'auto' && (
                           <span style={{ color: 'var(--ink-muted)' }}>
-                            (определён: {delimiterLabel(preview.detectedDelimiter)})
+                            (визначено: {delimiterLabel(preview.detectedDelimiter)})
                           </span>
                         )}
                       </span>
@@ -623,7 +623,7 @@ export function CsvImportModal({
                           onChange={(e) => setHasHeader(e.target.checked)}
                           className="h-4 w-4 rounded accent-[var(--accent-bg)]"
                         />
-                        <span>Первая строка — заголовки</span>
+                        <span>Перший рядок — заголовки</span>
                       </label>
                       <label className="flex min-h-[36px] items-center gap-2 text-xs cursor-pointer" style={{ color: 'var(--ink-primary)' }}>
                         <input
@@ -632,7 +632,7 @@ export function CsvImportModal({
                           onChange={(e) => setSkipDuplicates(e.target.checked)}
                           className="h-4 w-4 rounded accent-[var(--accent-bg)]"
                         />
-                        <span>Пропускать дубликаты</span>
+                        <span>Пропускати дублікати</span>
                       </label>
                     </div>
                   </div>
@@ -646,7 +646,7 @@ export function CsvImportModal({
                           className="mb-1.5 block text-xs font-medium"
                           style={{ color: 'var(--ink-secondary)' }}
                         >
-                          Лицевая сторона
+                          Лицьова сторона
                         </label>
                         <select
                           id="csv-col-front"
@@ -668,7 +668,7 @@ export function CsvImportModal({
                           className="mb-1.5 block text-xs font-medium"
                           style={{ color: 'var(--ink-secondary)' }}
                         >
-                          Обратная сторона
+                          Зворотна сторона
                         </label>
                         <select
                           id="csv-col-back"
@@ -690,7 +690,7 @@ export function CsvImportModal({
                           className="mb-1.5 block text-xs font-medium"
                           style={{ color: 'var(--ink-secondary)' }}
                         >
-                          Заметка / пример
+                          Примітка / приклад
                         </label>
                         <select
                           id="csv-col-note"
@@ -700,7 +700,7 @@ export function CsvImportModal({
                           }
                           className="wp-input"
                         >
-                          <option value="none">Не использовать</option>
+                          <option value="none">Не використовувати</option>
                           {columnOptions.map((c) => (
                             <option key={c.index} value={String(c.index)}>
                               {c.label}
@@ -715,8 +715,8 @@ export function CsvImportModal({
                   {previewCards.length > 0 && (
                     <div>
                       <div className="mb-2 flex items-center justify-between text-xs" style={{ color: 'var(--ink-muted)' }}>
-                        <span>Предпросмотр (первые {previewCards.length})</span>
-                        <span className="tabular-nums">Всего к импорту: {formatRowCount(estimatedImportRows)}</span>
+                        <span>Попередній перегляд (перші {previewCards.length})</span>
+                        <span className="tabular-nums">Усього до імпорту: {formatRowCount(estimatedImportRows)}</span>
                       </div>
                       <div
                         className="overflow-x-auto rounded-xl"
@@ -731,9 +731,9 @@ export function CsvImportModal({
                                 color: 'var(--ink-muted)',
                               }}
                             >
-                              <th className="px-3 py-2 font-medium">Лицевая</th>
-                              <th className="px-3 py-2 font-medium">Обратная</th>
-                              {noteCol !== null && <th className="px-3 py-2 font-medium">Заметка</th>}
+                              <th className="px-3 py-2 font-medium">Лицьова</th>
+                              <th className="px-3 py-2 font-medium">Зворотна</th>
+                              {noteCol !== null && <th className="px-3 py-2 font-medium">Примітка</th>}
                             </tr>
                           </thead>
                           <tbody>
@@ -789,7 +789,7 @@ export function CsvImportModal({
             style={{ borderTop: '1px solid var(--border-subtle)' }}
           >
             <button type="button" onClick={onClose} className="wp-btn-secondary text-sm">
-              Отмена
+              Скасувати
             </button>
             <button
               type="button"
@@ -800,8 +800,8 @@ export function CsvImportModal({
               {importing && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>
                 {preview && estimatedImportRows > 0
-                  ? `Импортировать (${formatRowCount(estimatedImportRows)})`
-                  : 'Импортировать'}
+                  ? `Імпортувати (${formatRowCount(estimatedImportRows)})`
+                  : 'Імпортувати'}
               </span>
             </button>
           </div>

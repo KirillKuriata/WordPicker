@@ -59,7 +59,7 @@ export function Header({
           type="button"
           onClick={onGoHome}
           className="flex min-h-[44px] items-center gap-2.5 rounded-xl pr-2 text-left transition-opacity hover:opacity-80 cursor-pointer"
-          aria-label="WordPicker — На главную"
+          aria-label="WordPicker — На головну"
         >
           <BrandMark size={26} />
           <span
@@ -75,8 +75,8 @@ export function Header({
             type="button"
             onClick={onOpenMethod}
             className="wp-btn-icon px-2.5 gap-1.5 text-xs font-medium"
-            aria-label="О методе FSRS-5"
-            title="Как работает FSRS-5"
+            aria-label="Про метод FSRS-5"
+            title="Як працює FSRS-5"
           >
             <HelpCircle className="h-[17px] w-[17px]" strokeWidth={1.75} />
             <span className="hidden sm:inline tracking-[-0.01em]">FSRS-5</span>
@@ -86,8 +86,8 @@ export function Header({
             type="button"
             onClick={onToggleTheme}
             className="wp-btn-icon"
-            aria-label={theme === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему'}
-            title={theme === 'light' ? 'Тёмная тема' : 'Светлая тема'}
+            aria-label={theme === 'light' ? 'Увімкнути темну тему' : 'Увімкнути світлу тему'}
+            title={theme === 'light' ? 'Темна тема' : 'Світла тема'}
           >
             {theme === 'light' ? (
               <Moon className="h-[18px] w-[18px]" strokeWidth={1.75} />
@@ -114,8 +114,8 @@ export function Header({
             type="button"
             onClick={onLogout}
             className="wp-btn-icon"
-            aria-label="Выйти из аккаунта"
-            title="Выйти"
+            aria-label="Вийти з акаунта"
+            title="Вийти"
           >
             <LogOut className="h-[17px] w-[17px]" strokeWidth={1.75} />
           </button>

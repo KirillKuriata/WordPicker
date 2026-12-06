@@ -302,9 +302,9 @@ func TestDecksCardsCsvStudyStatsAndUserIsolation(t *testing.T) {
 	}
 
 	// CSV Preview + Import + Dedupe + Export
-	csvText := "\uFEFFСлово;Перевод;Пример\n" +
-		"ubiquitous;вездесущий;\"Smartphones are ubiquitous, nowadays.\"\n" +
-		"to procrastinate;откладывать на потом;Stop procrastinating.\n" +
+	csvText := "\uFEFFСлово;Переклад;Приклад\n" +
+		"ubiquitous;всюдисущий;\"Smartphones are ubiquitous, nowadays.\"\n" +
+		"to procrastinate;відкладати на потім;Stop procrastinating.\n" +
 		"nuance;нюанс;Subtle nuance\n" +
 		"only-front;\n"
 
@@ -443,7 +443,7 @@ func TestStaticSPAServingAndAPI404(t *testing.T) {
 
 	// Unknown /api route returns JSON 404
 	resp, raw = doJSON(t, env.client, http.MethodGet, env.ts.URL+"/api/does-not-exist", nil)
-	if resp.StatusCode != http.StatusNotFound || !strings.Contains(string(raw), "Маршрут API не найден") {
+	if resp.StatusCode != http.StatusNotFound || !strings.Contains(string(raw), "Маршрут API не знайдено") {
 		t.Fatalf("API 404 failed: %d %s", resp.StatusCode, raw)
 	}
 }

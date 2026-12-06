@@ -35,11 +35,11 @@ export function AuthScreen({
 
     const trimmedEmail = email.trim();
     if (!trimmedEmail) {
-      setError('Введите электронную почту.');
+      setError('Введіть електронну пошту.');
       return;
     }
     if (!password || password.length < 6) {
-      setError('Пароль должен содержать не менее 6 символов.');
+      setError('Пароль має містити щонайменше 6 символів.');
       return;
     }
 
@@ -60,7 +60,7 @@ export function AuthScreen({
       if (err instanceof ApiError) {
         setError(err.message);
       } else {
-        setError('Произошла ошибка. Попробуйте ещё раз.');
+        setError('Сталася помилка. Спробуйте ще раз.');
       }
     } finally {
       setLoading(false);
@@ -75,7 +75,7 @@ export function AuthScreen({
           type="button"
           onClick={onOpenMethod}
           className="wp-btn-icon px-2.5 gap-1.5 text-xs font-medium"
-          aria-label="О методе FSRS-5"
+          aria-label="Про метод FSRS-5"
         >
           <HelpCircle className="h-[17px] w-[17px]" strokeWidth={1.75} />
           <span>FSRS-5</span>
@@ -84,7 +84,7 @@ export function AuthScreen({
           type="button"
           onClick={onToggleTheme}
           className="wp-btn-icon"
-          aria-label={theme === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему'}
+          aria-label={theme === 'light' ? 'Увімкнути темну тему' : 'Увімкнути світлу тему'}
         >
           {theme === 'light' ? (
             <Moon className="h-[18px] w-[18px]" strokeWidth={1.75} />
@@ -106,7 +106,7 @@ export function AuthScreen({
               WordPicker
             </h1>
             <p className="mt-1.5 text-sm" style={{ color: 'var(--ink-muted)' }}>
-              Интервальные повторения · FSRS-5
+              Інтервальні повторення · FSRS-5
             </p>
           </div>
 
@@ -136,7 +136,7 @@ export function AuthScreen({
                     : { color: 'var(--ink-muted)' }
                 }
               >
-                Вход
+                Вхід
               </button>
               <button
                 type="button"
@@ -154,7 +154,7 @@ export function AuthScreen({
                     : { color: 'var(--ink-muted)' }
                 }
               >
-                Регистрация
+                Реєстрація
               </button>
             </div>
 
@@ -166,7 +166,7 @@ export function AuthScreen({
                     className="mb-1.5 block text-xs font-medium"
                     style={{ color: 'var(--ink-secondary)' }}
                   >
-                    Имя <span style={{ color: 'var(--ink-muted)' }}>(необязательно)</span>
+                    Ім’я <span style={{ color: 'var(--ink-muted)' }}>(необов’язково)</span>
                   </label>
                   <input
                     id="auth-name"
@@ -174,7 +174,7 @@ export function AuthScreen({
                     autoComplete="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Например, Алексей"
+                    placeholder="Наприклад, Олексій"
                     className="wp-input"
                   />
                 </div>
@@ -186,7 +186,7 @@ export function AuthScreen({
                   className="mb-1.5 block text-xs font-medium"
                   style={{ color: 'var(--ink-secondary)' }}
                 >
-                  Электронная почта
+                  Електронна пошта
                 </label>
                 <input
                   id="auth-email"
@@ -216,7 +216,7 @@ export function AuthScreen({
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder={mode === 'register' ? 'Минимум 6 символов' : '••••••••'}
+                  placeholder={mode === 'register' ? 'Мінімум 6 символів' : '••••••••'}
                   className="wp-input"
                 />
               </div>
@@ -237,7 +237,7 @@ export function AuthScreen({
 
               <button type="submit" disabled={loading} className="wp-btn-primary mt-2 w-full">
                 {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-                <span>{mode === 'login' ? 'Войти' : 'Создать аккаунт'}</span>
+                <span>{mode === 'login' ? 'Увійти' : 'Створити акаунт'}</span>
               </button>
             </form>
           </div>
@@ -245,7 +245,7 @@ export function AuthScreen({
       </main>
 
       <footer className="pb-5 text-center text-xs" style={{ color: 'var(--ink-muted)' }}>
-        Минимум лишнего. Максимум запоминания.
+        Мінімум зайвого. Максимум запам’ятовування.
       </footer>
     </div>
   );

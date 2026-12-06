@@ -70,7 +70,7 @@ func NewHandler(database *sql.DB, cfg config.AppConfig) http.Handler {
 
 	// Unknown /api routes
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
-		writeError(w, http.StatusNotFound, "Маршрут API не найден")
+		writeError(w, http.StatusNotFound, "Маршрут API не знайдено")
 	})
 
 	// Static SPA fallback if client/dist/index.html exists
@@ -79,7 +79,7 @@ func NewHandler(database *sql.DB, cfg config.AppConfig) http.Handler {
 		fileServer := http.FileServer(http.Dir(cfg.StaticDir))
 		mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 			if strings.HasPrefix(r.URL.Path, "/api") {
-				writeError(w, http.StatusNotFound, "Маршрут API не найден")
+				writeError(w, http.StatusNotFound, "Маршрут API не знайдено")
 				return
 			}
 			if r.Method != http.MethodGet && r.Method != http.MethodHead {
@@ -142,7 +142,7 @@ func currentUser(r *http.Request) *auth.User {
 func (s *Server) requireAuth(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if currentUser(r) == nil {
-			writeError(w, http.StatusUnauthorized, "Требуется авторизация")
+			writeError(w, http.StatusUnauthorized, "Потрібна авторизація")
 			return
 		}
 		next.ServeHTTP(w, r)
@@ -171,10 +171,10 @@ func decodeJSON(w http.ResponseWriter, r *http.Request, dst any) bool {
 		}
 		var maxBytesErr *http.MaxBytesError
 		if errors.As(err, &maxBytesErr) {
-			writeError(w, http.StatusRequestEntityTooLarge, "Размер запроса превышает допустимый лимит (10 МБ)")
+			writeError(w, http.StatusRequestEntityTooLarge, "Розмір запиту перевищує допустимий ліміт (10 МБ)")
 			return false
 		}
-		writeError(w, http.StatusBadRequest, "Некорректный формат JSON в теле запроса")
+		writeError(w, http.StatusBadRequest, "Некоректний формат JSON у тілі запиту")
 		return false
 	}
 	return true

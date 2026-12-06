@@ -27,7 +27,7 @@ func TestParseRFC4180BOMQuotesAndMultiline(t *testing.T) {
 }
 
 func TestAutoDetectDelimitersAndCyrillicHeaders(t *testing.T) {
-	semi := "Слово;Перевод;Пример\napple;яблоко;green apple\nbook;книга;good book\n"
+	semi := "Слово;Переклад;Приклад\napple;яблуко;green apple\nbook;книга;good book\n"
 	if got := DetectDelimiter(semi); got != ";" {
 		t.Errorf("expected semicolon delimiter, got %q", got)
 	}
