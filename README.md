@@ -1,6 +1,6 @@
 # WordPicker
 
-**WordPicker** is a minimalist self-hosted web application (PWA) for learning words and phrases using scientifically grounded spaced repetition based on the **FSRS-5** algorithm. Built with a lightweight **Go** backend (~10–20 MB RAM, single binary without CGo) and a monochrome gray React PWA designed for **iPhone** and **desktop**.
+**WordPicker** is a minimalist FULL VIBECODED self-hosted web application (PWA) for learning words and phrases using scientifically grounded spaced repetition based on the **FSRS-5** algorithm. Built with a lightweight **Go** backend (~10–20 MB RAM, single binary without CGo) and a monochrome gray React PWA designed for **iPhone** and **desktop**.
 
 ---
 
