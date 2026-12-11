@@ -84,9 +84,3 @@ npm start
 ```
 
 ---
-
-## Deployment on AWS + Tailscale + iPhone
-
-A step-by-step guide to deploying in Docker (~25 MB Alpine image + static Go binary) on AWS EC2 / Lightsail with private HTTPS via Tailscale (no public ports exposed), installing on iPhone, and configuring SQLite backups:
-
-👉 **[DEPLOY_AWS_TAILSCALE.md](DEPLOY_AWS_TAILSCALE.md)**
